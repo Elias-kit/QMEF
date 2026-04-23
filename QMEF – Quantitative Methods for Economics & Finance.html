@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QMEF – Quantitative Methods for Economics & Finance</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+<style>
+:root {
+  --navy: #0f2044;
+  --blue: #1a4480;
+  --accent: #e8a020;
+  --green: #1a7a4a;
+  --red: #c0392b;
+  --light: #f4f7fc;
+  --border: #d0daea;
+  --text: #1c2b3a;
+  --muted: #5a6a7a;
+  --white: #ffffff;
+  --sidebar-w: 270px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; color: var(--text); background: var(--light); display: flex; min-height: 100vh; }
+
+/* SIDEBAR */
+#sidebar {
+  width: var(--sidebar-w); min-width: var(--sidebar-w);
+  background: var(--navy); color: #c8d8f0;
+  height: 100vh; position: sticky; top: 0; overflow-y: auto;
+  display: flex; flex-direction: column;
+}
+#sidebar-header { padding: 20px 16px 12px; border-bottom: 1px solid #1e3466; }
+#sidebar-header h1 { font-size: 14px; color: var(--accent); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+#sidebar-header p { font-size: 11px; color: #7090b0; margin-top: 4px; }
+#sidebar nav { flex: 1; padding: 8px 0; }
+.nav-chapter { display: block; padding: 9px 16px; cursor: pointer; font-size: 13px; color: #aabdd4; text-decoration: none; border-left: 3px solid transparent; transition: all 0.2s; }
+.nav-chapter:hover { background: rgba(255,255,255,0.07); color: var(--white); border-left-color: var(--accent); }
+.nav-chapter.active { background: rgba(232,160,32,0.15); color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+.nav-chapter span { display: block; font-size: 10px; color: #6080a0; margin-top: 1px; }
+
+/* MAIN */
+#main { flex: 1; overflow-y: auto; }
+#top-bar { background: var(--white); border-bottom: 1px solid var(--border); padding: 12px 32px; position: sticky; top: 0; z-index: 100; display: flex; align-items: center; gap: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+#top-bar h2 { font-size: 17px; font-weight: 700; color: var(--navy); flex: 1; }
+.tab-btn { padding: 6px 18px; border: 2px solid var(--border); border-radius: 20px; background: transparent; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--muted); transition: all 0.2s; }
+.tab-btn.active { background: var(--blue); border-color: var(--blue); color: var(--white); }
+.tab-btn:hover:not(.active) { border-color: var(--blue); color: var(--blue); }
+
+/* CONTENT */
+#content { padding: 28px 40px; max-width: 1000px; }
+.chapter-panel { display: none; }
+.chapter-panel.active { display: block; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* CARDS */
+.intro-banner { background: linear-gradient(135deg, var(--navy), var(--blue)); color: white; border-radius: 12px; padding: 24px 28px; margin-bottom: 24px; }
+.intro-banner h2 { font-size: 20px; margin-bottom: 8px; }
+.intro-banner p { opacity: 0.85; font-size: 14px; line-height: 1.6; }
+
+.section-title { font-size: 17px; font-weight: 700; color: var(--navy); margin: 28px 0 14px; padding-bottom: 6px; border-bottom: 2px solid var(--border); display: flex; align-items: center; gap: 8px; }
+.section-title::before { content: ''; display: inline-block; width: 4px; height: 20px; background: var(--accent); border-radius: 2px; }
+
+.definition-box { background: #eef4ff; border-left: 4px solid var(--blue); border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0; }
+.definition-box .box-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--blue); font-weight: 700; margin-bottom: 6px; }
+.formula-box { background: #fff8ee; border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0; }
+.formula-box .box-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #b07010; font-weight: 700; margin-bottom: 6px; }
+.notice-box { background: #f0faf5; border-left: 4px solid var(--green); border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0; }
+.notice-box .box-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--green); font-weight: 700; margin-bottom: 6px; }
+.warning-box { background: #fff5f5; border-left: 4px solid var(--red); border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 14px 0; }
+.warning-box .box-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--red); font-weight: 700; margin-bottom: 6px; }
+.key-box { background: #f0f4ff; border: 1px solid #b0c4e8; border-radius: 8px; padding: 14px 18px; margin: 14px 0; }
+.key-box .box-title { font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+
+p { line-height: 1.7; margin-bottom: 10px; color: var(--text); }
+ul, ol { padding-left: 22px; margin-bottom: 10px; }
+li { line-height: 1.7; margin-bottom: 4px; }
+strong { color: var(--navy); }
+
+/* TABLE */
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+th { background: var(--navy); color: white; padding: 10px 12px; text-align: center; font-size: 13px; }
+td { padding: 9px 12px; border: 1px solid var(--border); text-align: center; }
+tr:nth-child(even) td { background: #f7f9fc; }
+tr:hover td { background: #edf2fb; }
+
+/* EXERCISES */
+.exercise-card { border: 1px solid var(--border); border-radius: 10px; margin: 18px 0; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+.exercise-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: var(--white); cursor: pointer; gap: 12px; }
+.exercise-header:hover { background: #f4f7fc; }
+.ex-badge { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
+.badge-easy { background: #d4f5e3; color: #1a7a4a; }
+.badge-medium { background: #ffefd5; color: #a05010; }
+.badge-hard { background: #fddede; color: #c0392b; }
+.badge-bonus { background: #e8e0ff; color: #5030a0; }
+.exercise-title { font-weight: 600; font-size: 14px; color: var(--navy); flex: 1; }
+.toggle-btn { background: none; border: none; cursor: pointer; font-size: 18px; color: var(--muted); transition: transform 0.2s; }
+.exercise-body { padding: 16px 20px; border-top: 1px solid var(--border); background: #fafcff; }
+.exercise-body p, .exercise-body li { font-size: 14px; }
+
+.solution-btn { margin-top: 14px; padding: 8px 20px; background: var(--green); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; transition: background 0.2s; }
+.solution-btn:hover { background: #157a3e; }
+.solution-panel { display: none; margin-top: 14px; padding: 16px; background: #f0faf5; border-radius: 8px; border-left: 4px solid var(--green); }
+.solution-panel .sol-title { font-size: 12px; text-transform: uppercase; color: var(--green); font-weight: 700; margin-bottom: 8px; letter-spacing: 0.5px; }
+.solution-panel p, .solution-panel li { font-size: 14px; }
+
+/* STEP by STEP */
+.step { display: flex; gap: 14px; margin: 10px 0; align-items: flex-start; }
+.step-num { min-width: 26px; height: 26px; background: var(--blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+.step-content { flex: 1; }
+
+/* KEY TAKEAWAY */
+.takeaway { display: flex; gap: 10px; padding: 10px 14px; background: var(--light); border-radius: 6px; margin: 8px 0; align-items: flex-start; }
+.takeaway::before { content: '✓'; color: var(--green); font-weight: 700; font-size: 16px; flex-shrink: 0; }
+
+/* COLLAPSE */
+.collapsible-toggle { background: none; border: none; cursor: pointer; width: 100%; text-align: left; display: flex; align-items: center; gap: 8px; }
+.open > .toggle-btn, .open > .exercise-header .toggle-btn { transform: rotate(180deg); }
+
+/* CHAPTERS 1-10 color badges */
+.ch-badge { display: inline-block; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--navy); font-weight: 800; font-size: 12px; text-align: center; line-height: 28px; flex-shrink: 0; }
+
+/* Misc */
+.highlight { background: #fff8cc; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+.math-inline { font-style: italic; }
+code { background: #e8eef8; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px; }
+
+/* Amortization table */
+.amort-table { font-size: 13px; }
+.amort-table th { font-size: 12px; }
+
+@media (max-width: 768px) {
+  #sidebar { display: none; }
+  #content { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div id="sidebar">
+  <div id="sidebar-header">
+    <h1>QMEF</h1>
+    <p>Quantitative Methods for Economics & Finance</p>
+  </div>
+  <nav>
+    <a class="nav-chapter active" data-ch="0" onclick="showChapter(0)">🏠 Home<span>Course Overview</span></a>
+    <a class="nav-chapter" data-ch="1" onclick="showChapter(1)">Ch. 1 – Probability & R.V.<span>Expected Value, Axioms</span></a>
+    <a class="nav-chapter" data-ch="2" onclick="showChapter(2)">Ch. 2 – Discrete Distributions<span>PMF, CDF, Variance</span></a>
+    <a class="nav-chapter" data-ch="3" onclick="showChapter(3)">Ch. 3 – Conditional Prob. & Bayes<span>Independence, Trees</span></a>
+    <a class="nav-chapter" data-ch="4" onclick="showChapter(4)">Ch. 4 – Binomial Distribution<span>Combinatorics, Bernoulli</span></a>
+    <a class="nav-chapter" data-ch="5" onclick="showChapter(5)">Ch. 5 – Bivariate Distribution<span>Covariance, Correlation</span></a>
+    <a class="nav-chapter" data-ch="6" onclick="showChapter(6)">Ch. 6 – Integrals<span>Calculus, Business Applications</span></a>
+    <a class="nav-chapter" data-ch="7" onclick="showChapter(7)">Ch. 7 – Continuous Variables<span>Uniform, Normal, Moments</span></a>
+    <a class="nav-chapter" data-ch="8" onclick="showChapter(8)">Ch. 8 – Time Value of Money<span>FV, PV, Compounding</span></a>
+    <a class="nav-chapter" data-ch="9" onclick="showChapter(9)">Ch. 9 – Annuities & Perpetuities<span>Cash Flows, Annuities, NPV</span></a>
+    <a class="nav-chapter" data-ch="10" onclick="showChapter(10)">Ch. 10 – Loans & Amortization<span>EAR, Amortization Schedule</span></a>
+  </nav>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <div id="top-bar">
+    <h2 id="current-title">🏠 Home – QMEF</h2>
+    <butyour class="tab-btn active" id="btn-cours" onclick="showTab('cours')">📖 Course</butyour>
+    <butyour class="tab-btn" id="btn-exos" onclick="showTab('exos')">✏️ Exercises</butyour>
+  </div>
+  <div id="content">
+
+<!-- ===== CHAPTER 0: HOME ===== -->
+<div id="ch0" class="chapter-panel active">
+  <div class="tab-content active" id="ch0-cours">
+    <div class="intro-banner">
+      <h2>Welcome to QMEF 👋</h2>
+      <p>This site covers the entire course <strong>Quantitative Methods for Economics & Finance</strong>. Each chapter includes full course content with detailed explanations, concrete examples and solved exercises to prepare you for the exam.</p>
+    </div>
+    <div class="section-title">Course Structure</div>
+    <table>
+      <tr><th>Chapter</th><th>Topic</th><th>Key Concepts</th></tr>
+      <tr><td><strong>1</strong></td><td>Probability & Random Variables</td><td>Expected Value, Axioms, events</td></tr>
+      <tr><td><strong>2</strong></td><td>Discrete Distributions</td><td>PMF, CDF, Variance, standard deviation</td></tr>
+      <tr><td><strong>3</strong></td><td>Conditional Probability & Bayes</td><td>Independence, arbre de probability</td></tr>
+      <tr><td><strong>4</strong></td><td>Binomial Distribution</td><td>Combinatorics, Bernoulli, binomiale</td></tr>
+      <tr><td><strong>5</strong></td><td>Bivariate Distributions</td><td>Joint, marginale, covariance, correlation</td></tr>
+      <tr><td><strong>6</strong></td><td>Integrals</td><td>6 rules, definite integral, applications</td></tr>
+      <tr><td><strong>7</strong></td><td>Continuous Variables</td><td>pdf, uniforme, normale, moments</td></tr>
+      <tr><td><strong>8</strong></td><td>Time Value of Money</td><td>FV, PV, Compounding, discounting</td></tr>
+      <tr><td><strong>9</strong></td><td>Annuities & Perpetuities</td><td>Cash flows, annuities, NPV</td></tr>
+      <tr><td><strong>10</strong></td><td>Loans & Amortization</td><td>EAR, Amortization Schedule, payment</td></tr>
+    </table>
+    <div class="notice-box"><div class="box-title">💡 Tip</div><p>This course is mathematical but not unbeatable! Every concept is introduced with a concrete business example. Start by understanding the intuition, then apply the formulas. Do all the exercises – practice is how you ace the exam!</p></div>
+  </div>
+</div>
+
+<!-- ===== CHAPTER 1 ===== -->
+<div id="ch1" class="chapter-panel">
+  <div class="tab-content active" id="ch1-cours">
+    <div class="intro-banner">
+      <h2>Chapter 1 – Probability & Random Variables</h2>
+      <p>You work for a small business et tu lances un nouveau produit. It can be a hit, a moderate success, or a failure. How do we model this uncertainty? That is the subject of this chapter.</p>
+    </div>
+
+    <div class="section-title">1.1 Fundamental Concepts</div>
+    <div class="definition-box"><div class="box-title">📌 Random Experiment</div>
+    <p>A process whose outcome is uncertain, mais for which all possible outcomes are known. Characteristics : (1) unpredictable, (2) repeatable, (3) ensemble de results well-defined.</p>
+    <p><strong>Exemples :</strong> tossing a coin, rolling a die, lancer un nouveau produit sur le market.</p></div>
+
+    <div class="definition-box"><div class="box-title">📌 Sample Space (S)</div>
+    <p>L'ensemble de tous les results possibles of a random experiment.</p>
+    <p><strong>Exemples :</strong> Pour le lancer d'un dé : \(S = \{1, 2, 3, 4, 5, 6\}\)</p>
+    <p>Pour le lancement d'un produit : \(S = \{\text{Success, Moderate, Échec}\}\)</p></div>
+
+    <div class="definition-box"><div class="box-title">📌 Event</div>
+    <p>A subset of the sample space.</p>
+    <ul>
+    <li><strong>Mutually exclusive events :</strong> \(A \cap B = \emptyset\) – ils cannot occur at the same time</li>
+    <li><strong>Exhaustive events :</strong> at least one event always occurs : \(A \cup B = S\)</li>
+    </ul></div>
+
+    <div class="section-title">1.2 Axioms of Probability</div>
+    <div class="formula-box"><div class="box-title">📐 The 3 Axioms</div>
+    <p><strong>1. Non-négativité :</strong> \(P(A) \geq 0\) pour tout event \(A\)</p>
+    <p><strong>2. Normalisation :</strong> \(P(S) = 1\) – la sum de toutes les probabilitys = 1</p>
+    <p><strong>3. Additivité :</strong> Si \(A\) et \(B\) sont mutually exclusive : \(P(A \cup B) = P(A) + P(B)\)</p>
+    <div class="notice-box" style="margin-top:8px"><div class="box-title">📐 General Addition Rule</div>
+    <p>\(P(E \cup F) = P(E) + P(F) - P(E \cap F)\)</p>
+    <p>On soustrait \(P(E \cap F)\) pour ne pas compter deux times l'intersection.</p></div></div>
+
+    <div class="section-title">1.3 Random Variable</div>
+    <div class="definition-box"><div class="box-title">📌 Random Variable (R.V.)</div>
+    <p>Une fonction qui attribue un nombre real à chaque outcome of a random experiment : \(X : S \to \mathbb{R}\)</p>
+    <p><strong>Notation :</strong> \(X\) (majuscule) = la variable ; \(x\) (minuscule) = une valeur possible ; \(R_X\) = l'ensemble des valeurs possibles.</p>
+    <p><strong>Example:</strong> Pour le lancement d'un produit, si \(X\) = chiffre d'affaires : \(R_X = \{1000, 5000, 10000\}\) $</p></div>
+
+    <div class="section-title">1.4 Expected Value</div>
+    <div class="formula-box"><div class="box-title">📐 Expected Value Formula</div>
+    <p>\[E(X) = \sum_x x \cdot P(X=x) = x_1 P(x_1) + x_2 P(x_2) + \cdots + x_n P(x_n)\]</p>
+    <p>C'est la <strong>moyenne pondérée</strong> de toutes les valeurs possibles, où les poids sont les probabilitys.</p></div>
+
+    <div class="notice-box"><div class="box-title">💡 Intuition</div>
+    <p>If you repeat the experiment a very large number of times, the average of the results approaches the expected value \(E(X)\). L'expected value can be a value not in \(R_X\) !</p></div>
+
+    <div class="key-box"><div class="box-title">⚡ Properties of Expected Value</div>
+    <ul>
+    <li>\(E(aX) = a \cdot E(X)\) — Linéarité (multiplication par une constante)</li>
+    <li>\(E(X + Y) = E(X) + E(Y)\) — Additivité</li>
+    <li>\(E(a) = a\) — L'expected value d'une constante est la constante elle-same</li>
+    <li>\(E(a_1X_1 + a_2X_2 + b) = a_1E(X_1) + a_2E(X_2) + b\) — Combinaison linear</li>
+    </ul></div>
+
+    <div class="formula-box"><div class="box-title">📐 Full Example</div>
+    <p>Un produit peut generate : 10 000$ (success, \(P=\frac{1}{3}\)), 5 000$ (moderate, \(P=\frac{1}{3}\)), 1 000$ (failure, \(P=\frac{1}{3}\)).</p>
+    <p>\[E(X) = 10000 \times \frac{1}{3} + 5000 \times \frac{1}{3} + 1000 \times \frac{1}{3} = \frac{16000}{3} \approx 5333{,}33\$\]</p>
+    <p>Si le profit = 50% du CA : \(E(\text{Profit}) = E(0{,}5X) = 0{,}5 \times E(X) = 2666{,}67\$\)</p></div>
+  </div>
+
+  <div class="tab-content" id="ch1-exos">
+    <div class="section-title">Exercices – Chapter 1</div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-easy">Easy</span>
+        <span class="exercise-title">Ex 1 – Expected Website Traffic</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Un site e-commerce enregistre le nombre de visitors par heure avec la distribution suivante :</p>
+        <table><tr><th>Visiteurs</th><th>100</th><th>200</th><th>300</th><th>400</th><th>500</th></tr>
+        <tr><td><strong>P(X=x)</strong></td><td>0,20</td><td>0,30</td><td>0,30</td><td>0,10</td><td>0,10</td></tr></table>
+        <p>Calcule le nombre moyen de visitors par heure.</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>On definedt \(X\) = nombre de visitors par heure.</p>
+          <p>\[E(X) = 100 \times 0{,}2 + 200 \times 0{,}3 + 300 \times 0{,}3 + 400 \times 0{,}1 + 500 \times 0{,}1\]</p>
+          <p>\[= 20 + 60 + 90 + 40 + 50 = \mathbf{260 \text{ visitors/heure}}\]</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-easy">Easy</span>
+        <span class="exercise-title">Ex 2 – Salesperson Commission</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Un commercial a la distribution de sales weeklys suivante : P(0 vente) = 0,05, P(1 vente) = 0,15, P(2 sales) = 0,30, P(3 sales) = 0,30, P(4 sales) = 0,20.</p>
+        <p>Calcule le nombre moyen de sales par semaine.</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>\(X\) = nombre de sales weeklys.</p>
+          <p>\[E(X) = 0 \times 0{,}05 + 1 \times 0{,}15 + 2 \times 0{,}30 + 3 \times 0{,}30 + 4 \times 0{,}20\]</p>
+          <p>\[= 0 + 0{,}15 + 0{,}60 + 0{,}90 + 0{,}80 = \mathbf{2{,}45 \text{ sales/semaine}}\]</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-easy">Easy</span>
+        <span class="exercise-title">Ex 3 – Call Center: Calls per Hour</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Un call center receives un nombre random d'calls par heure : P(5) = 0,1 ; P(6) = 0,2 ; P(7) = 0,3 ; P(8) = 0,2 ; P(9) = 0,1 ; P(10) = 0,1.</p>
+        <p>Calcule le nombre moyen d'calls par heure.</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>\[E(X) = 5(0{,}1) + 6(0{,}2) + 7(0{,}3) + 8(0{,}2) + 9(0{,}1) + 10(0{,}1)\]</p>
+          <p>\[= 0{,}5 + 1{,}2 + 2{,}1 + 1{,}6 + 0{,}9 + 1{,}0 = \mathbf{7{,}3 \text{ calls/heure}}\]</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-medium">Medium</span>
+        <span class="exercise-title">Ex 4 – Market Analysis (Events)</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>You analyses la company <em>Wiz Tech Fork</em>. Il y a 4 events possibles pour l'year prochaine :</p>
+        <ul><li>A : Grand Success. P(A) = 0,3</li><li>B : Success Moderate. P(B) = 0,4</li><li>C : Flop. P(C) = 0,2</li><li>D : Effondrement. P(D) = 0,1</li></ul>
+        <p>Define G = A ∪ B ∪ C et H = B ∪ C ∪ D.</p>
+        <p>a) Les events G et H sont-ils mutually exclusive ? Exhaustifs ? <br>b) Que vaut G' et H' ? <br>c) Calcule P(G ∩ H). <br>d) Calcule P(G ∪ H).</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p><strong>a)</strong> G et H <strong>ne sont pas mutually exclusive</strong> car \(G \cap H = B \cup C \neq \emptyset\). Ils sont <strong>exhaustive</strong> car \(G \cup H = A \cup B \cup C \cup D = S\).</p>
+          <p><strong>b)</strong> \(G' = D\) (seul element pas dans G). \(H' = A\) (seul element pas dans H).</p>
+          <p><strong>c)</strong> \(P(G \cap H) = P(B \cup C) = P(B) + P(C) = 0{,}4 + 0{,}2 = \mathbf{0{,}6}\)</p>
+          <p><strong>d)</strong> \(P(G \cup H) = P(S) = \mathbf{1}\) (car G et H couvrent tout l'espace S).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-medium">Medium</span>
+        <span class="exercise-title">Ex 5 – Properties of E: Total Profit</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Une entreprise vend 2 produits X et Y. Le prix de vente de X est 10$/unit et de Y est 15$/unit. Les costs variables sont 5$/unit pour X et 10$/unit pour Y. Les costs fixes sont 10 000$. L'expected value des sales est E(X) = 4 000 units et E(Y) = 3 000 units.</p>
+        <p>Calcule l'expected value du profit de l'entreprise en utilisant les properties de l'expected value.</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>Le profit = \(X(p_X - c_X) + Y(p_Y - c_Y) - f\)</p>
+          <p>Par linéarité de l'expected value :</p>
+          <p>\[E(\text{Profit}) = E(X)(p_X - c_X) + E(Y)(p_Y - c_Y) - f\]</p>
+          <p>\[= 4000 \times (10-5) + 3000 \times (15-10) - 10000\]</p>
+          <p>\[= 20000 + 15000 - 10000 = \mathbf{25\,000\$}\]</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-medium">Medium</span>
+        <span class="exercise-title">Ex 6 – European GDP Growth</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>La growth du PIB European depends de la guerre en Ukraine :</p>
+        <ul><li>La guerre s'stops (P = 0,2) → growth = 2%</li><li>La guerre continue (P = 0,6) → growth = 1%</li><li>La guerre s'intensifie (P = 0,2) → growth = 0%</li></ul>
+        <p>Calcule l'expected value de la growth du PIB. Attention aux units !</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>Attention : les probabilitys sont 0,2 / 0,6 / 0,2 (pas en %), tandis que les growths sont en %.</p>
+          <p>\[E(Y) = 2\% \times 0{,}2 + 1\% \times 0{,}6 + 0\% \times 0{,}2\]</p>
+          <p>\[= 0{,}4\% + 0{,}6\% + 0\% = \mathbf{1\%}\]</p>
+          <p>L'expected value de growth du PIB European est de 1% pour l'year prochaine.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-hard">Hard</span>
+        <span class="exercise-title">Ex 7 – Study Time with Breaks</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Un student studies les maths selon l'event :<br>
+        A : pas d'examen dans 4 weeks, P(A) = 0,5, temps d'study = 9h/semaine<br>
+        B : examen dans 3 weeks, P(B) = 0,3, temps d'study = 12h/semaine<br>
+        C : examen dans moins de 2 weeks, P(C) = 0,2, temps d'study = 15h/semaine<br>
+        De plus, l'student fait une pause de 10 minutes par heure d'study.<br>
+        Calcule l'expected value du temps total d'study (pauses incluses) par semaine.</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution (method via properties de E)</div>
+          <p>Soit T = temps d'study sans pauses. Avec les pauses : \(T_{total} = T + \frac{10}{60}T = T(1 + \frac{1}{6}) = \frac{7}{6}T\)</p>
+          <p>D'abord : \(E(T) = 9 \times 0{,}5 + 12 \times 0{,}3 + 15 \times 0{,}2 = 4{,}5 + 3{,}6 + 3{,}0 = 11{,}1\) h</p>
+          <p>Ensuite : \(E(T_{total}) = E\left(\frac{7}{6}T\right) = \frac{7}{6}E(T) = \frac{7}{6} \times 11{,}1 = \mathbf{12{,}95 \text{ hours}} \approx 12h57\)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-hard">Hard</span>
+        <span class="exercise-title">Ex 8 – Probability Axioms Analysis</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Une entreprise analyse les parts de market : A = customer buys produit A (P(A) = 0,3), B = customer buys B (P(B) = 0,4), C = customer buys C (P(C) = 0,2).</p>
+        <p>a) La normalisation est-elle verifiede ? <br>b) Create un event D pour rendre les events exhaustive, avec sa probability.<br>c) Calcule P(A ∪ B). <br>d) Calcule P(A ∪ B ∪ C).</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p><strong>a)</strong> Non : \(P(A) + P(B) + P(C) = 0{,}9 \neq 1\). Il existe des customers qui n'buysnt aucun produit.</p>
+          <p><strong>b)</strong> D = "le customer n'buys aucun produit". \(P(D) = 1 - 0{,}9 = 0{,}1\).</p>
+          <p><strong>c)</strong> A, B, C ne sont pas mutually exclusive (un customer peut acheter A et B). On <strong>ne peut pas</strong> simplement additionner P(A) + P(B) sans knowsre P(A ∩ B).</p>
+          <p><strong>d)</strong> Same problem. Sans information sur les intersections, on ne peut pas calculer P(A ∪ B ∪ C) exactement.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHAPTER 2 ===== -->
+<div id="ch2" class="chapter-panel">
+  <div class="tab-content active" id="ch2-cours">
+    <div class="intro-banner">
+      <h2>Chapter 2 – Discrete Distributions</h2>
+      <p>You manage a virtual reality arcade (VRcade). Combien de customers peux-tu attendre par jour ? Sincent mesurer la variability du nombre de customers ? Ce chapitre answers à ces questions.</p>
+    </div>
+
+    <div class="section-title">2.1 Discrete vs Continuous R.V.</div>
+    <div class="definition-box"><div class="box-title">📌 Discrete R.V.</div>
+    <p>Une V.A. est discrete si son ensemble de valeurs possibles est <strong>countable</strong> (on peut lister toutes les valeurs).</p>
+    <p>Exemples : nombre de customers, nombre de sales, outcome d'un dé.</p></div>
+    <div class="definition-box"><div class="box-title">📌 Continuous R.V.</div>
+    <p>A R.V. is continuous if it takes values in \(\mathbb{R}\) ou un sous-ensemble non countable. Exemples : temps, prix, rate de retour.</p></div>
+
+    <div class="section-title">2.2 Probability Mass Function (PMF)</div>
+    <div class="formula-box"><div class="box-title">📐 PMF and its Properties</div>
+    <p>The PMF assigns a probability to each possible value : \(f(x) = P(X = x)\)</p>
+    <p>Properties : <br>• \(P(X = x) \geq 0\) pour tout \(x\) <br>• \(\sum_x P(X = x) = 1\)</p></div>
+
+    <div class="definition-box"><div class="box-title">📌 VRcade – Full Example</div>
+    <table><tr><th>x (customers)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+    <tr><td><strong>P(X=x)</strong></td><td>0,05</td><td>0,05</td><td>0,15</td><td>0,30</td><td>0,30</td><td>0,15</td></tr></table>
+    <p>We verify: \(0{,}05 + 0{,}05 + 0{,}15 + 0{,}30 + 0{,}30 + 0{,}15 = 1\) ✓</p></div>
+
+    <div class="section-title">2.3 CDF – Cumulative Distribution Function</div>
+    <div class="formula-box"><div class="box-title">📐 CDF</div>
+    <p>\[F(x) = P(X \leq x) = \sum_{t \leq x} P(X = t)\]</p>
+    <p>Properties : \(F(-\infty) = 0\), \(F(+\infty) = 1\), toudays croissante.</p>
+    <p><strong>Utile pour calculer :</strong></p>
+    <ul>
+    <li>\(P(X \leq a) = F(a)\)</li>
+    <li>\(P(X > a) = 1 - F(a)\)</li>
+    <li>\(P(a < X \leq b) = F(b) - F(a)\)</li>
+    </ul></div>
+
+    <div class="section-title">2.4 Variance and Standard Deviation</div>
+    <div class="formula-box"><div class="box-title">📐 Formulas</div>
+    <p><strong>Variance :</strong> \[\text{Var}(X) = E\left[(X-\mu)^2\right] = \sum_x (x-\mu)^2 f(x)\]</p>
+    <p><strong>Formule alternative (souvent plus rapide) :</strong> \[\text{Var}(X) = E(X^2) - \mu^2 = \sum_x x^2 f(x) - \mu^2\]</p>
+    <p><strong>Écart-type :</strong> \[\sigma = \sqrt{\text{Var}(X)}\]</p>
+    <p>L'standard deviation a les <strong>sames units</strong> que \(X\) (contrairement à la variance = units²).</p></div>
+
+    <div class="notice-box"><div class="box-title">💡 Business Intuition</div>
+    <p>La variance et l'standard deviation mesurent le <strong>risque</strong>. Plus l'standard deviation est grand, plus le outcome peut s'deviate de la moyenne. Pour le VRcade, un grand standard deviation = grande variability daily du nombre de customers.</p></div>
+
+    <div class="formula-box"><div class="box-title">📐 Distribution Uniforme Discrete</div>
+    <p>Si tous les results sont equally probable : \(P(X = x) = \frac{1}{n}\) pour chaque valeur</p>
+    <p>Exemples : dé à 6 faces, tirage random.</p></div>
+  </div>
+
+  <div class="tab-content" id="ch2-exos">
+    <div class="section-title">Exercices – Chapter 2</div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-easy">Easy</span>
+        <span class="exercise-title">Ex 1 – PMF and CDF: Office Hours</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Le nombre d'students \(X\) venant aux hours de bureau d'un professeur a la PMF :</p>
+        <table><tr><th>x</th><th>1</th><th>2</th><th>3</th></tr>
+        <tr><td>f(x)</td><td>0,20</td><td>0,40</td><td>0,40</td></tr></table>
+        <p>a) Calcule E(X). b) Calcule Var(X) et σ(X). c) Construit la CDF. d) Calcule P(X > 1) et P(1 < X ≤ 3).</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p><strong>a)</strong> \(E(X) = 1(0{,}2) + 2(0{,}4) + 3(0{,}4) = 0{,}2 + 0{,}8 + 1{,}2 = \mathbf{2{,}2}\) students</p>
+          <p><strong>b)</strong> \(E(X^2) = 1^2(0{,}2) + 2^2(0{,}4) + 3^2(0{,}4) = 0{,}2 + 1{,}6 + 3{,}6 = 5{,}4\)
+          <br>\(\text{Var}(X) = 5{,}4 - 2{,}2^2 = 5{,}4 - 4{,}84 = \mathbf{0{,}56}\) students²
+          <br>\(\sigma = \sqrt{0{,}56} \approx \mathbf{0{,}748}\) student</p>
+          <p><strong>c)</strong> CDF : F(1) = 0,2 ; F(2) = 0,6 ; F(3) = 1</p>
+          <p><strong>d)</strong> \(P(X > 1) = 1 - F(1) = 1 - 0{,}2 = \mathbf{0{,}8}\)
+          <br>\(P(1 < X \leq 3) = F(3) - F(1) = 1 - 0{,}2 = \mathbf{0{,}8}\)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-easy">Easy</span>
+        <span class="exercise-title">Ex 2 – Uniform Distribution: Deliveries</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Une entreprise receives entre 4 et 8 demandes de livraison par jour avec equal probability.</p>
+        <p>a) Explique pourquoi X suit une distribution uniforme discrete. b) Write la PMF. c) Calcule E(X), Var(X) et σ(X). d) Interpret.</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p><strong>a)</strong> X suit une distribution uniforme car toutes les 5 valeurs possibles (4, 5, 6, 7, 8) ont la same probability.</p>
+          <p><strong>b)</strong> \(P(X = x) = \frac{1}{5} = 0{,}2\) pour \(x \in \{4, 5, 6, 7, 8\}\)</p>
+          <p><strong>c)</strong> \(E(X) = 4(0{,}2) + 5(0{,}2) + 6(0{,}2) + 7(0{,}2) + 8(0{,}2) = \frac{30}{5} = \mathbf{6}\)
+          <br>\(\text{Var}(X) = \frac{(8-4)^2}{12} = \frac{16}{12} \approx \mathbf{1{,}33}\) ... (via formule uniforme) ou directement : \(E(X^2) = \frac{4^2+5^2+6^2+7^2+8^2}{5} = \frac{190}{5} = 38\) → Var = 38 - 36 = 2
+          <br>\(\sigma = \sqrt{2} \approx \mathbf{1{,}41}\) deliveries</p>
+          <p><strong>d)</strong> En moyenne 6 deliveries/jour, avec une fluctuation typique de ±1,41 deliveries.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-medium">Medium</span>
+        <span class="exercise-title">Ex 3 – Commission and Standard Deviation</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Distribution des sales weeklys d'un commercial :</p>
+        <table><tr><th>x</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+        <tr><td>P(X=x)</td><td>0,05</td><td>0,15</td><td>0,30</td><td>0,30</td><td>0,20</td></tr></table>
+        <p>Chaque vente generates une commission de 100$.</p>
+        <p>a) Calcule E(X) et σ(X). b) Calcule E(Commission) en utilisant les properties de E. c) Calcule σ(Commission).</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p><strong>a)</strong> \(E(X) = 0(0{,}05) + 1(0{,}15) + 2(0{,}30) + 3(0{,}30) + 4(0{,}20) = 2{,}45\) sales/semaine
+          <br>\(E(X^2) = 0(0{,}05) + 1(0{,}15) + 4(0{,}30) + 9(0{,}30) + 16(0{,}20) = 7{,}25\)
+          <br>\(\text{Var}(X) = 7{,}25 - 2{,}45^2 = 7{,}25 - 6{,}0025 = 1{,}2475\)
+          <br>\(\sigma(X) = \sqrt{1{,}2475} \approx 1{,}117\) sales/semaine</p>
+          <p><strong>b)</strong> Commission C = 100X → \(E(C) = 100 \times E(X) = 100 \times 2{,}45 = \mathbf{245\$}\)</p>
+          <p><strong>c)</strong> \(\text{Var}(C) = 100^2 \times \text{Var}(X) = 10000 \times 1{,}2475 = 12475\)
+          <br>\(\sigma(C) = \sqrt{12475} \approx \mathbf{111{,}69\$}\)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-medium">Medium</span>
+        <span class="exercise-title">Ex 4 – Proof that Var(X) = E(X²) − μ²</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Montre algébriquement que \(\text{Var}(X) = E[(X-\mu)^2]\) est equivalent à \(E(X^2) - \mu^2\). Utilise les properties de l'expected value.</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution (preuve completee)</div>
+          <div class="step"><div class="step-num">1</div><div class="step-content">Expand the square : \(E[(X-\mu)^2] = E[X^2 - 2\mu X + \mu^2]\)</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content">Linearity of E : \(= E(X^2) - 2E(\mu X) + E(\mu^2)\)</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content">\(\mu\) is a constant : \(= E(X^2) - 2\mu E(X) + \mu^2\)</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content">Since \(E(X) = \mu\) : \(= E(X^2) - 2\mu^2 + \mu^2 = E(X^2) - \mu^2\) ∎</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-hard">Hard</span>
+        <span class="exercise-title">Ex 5 – Luxury Compensation (E(X²))</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Une company de livraison de luxe indemnise au square de la valeur en cas de perte. La valeur X d'un colis a la distribution suivante :</p>
+        <table><tr><th>X ($)</th><th>1 000</th><th>2 000</th><th>3 000</th><th>4 000</th><th>5 000</th></tr>
+        <tr><td>P(X=x)</td><td>0,2</td><td>0,2</td><td>0,3</td><td>0,2</td><td>0,1</td></tr></table>
+        <p>On sait que E(X) = 2 800$ et σ(X) = 1 249$. Calcule l'indemnisation attendue en utilisant la formule Var(X) = E(X²) − [E(X)]².</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>L'indemnisation = \(X^2\), donc on cherche \(E(X^2)\).</p>
+          <p>On sait : \(\text{Var}(X) = E(X^2) - [E(X)]^2\)</p>
+          <p>Donc : \(E(X^2) = \text{Var}(X) + [E(X)]^2\)</p>
+          <p>\(\text{Var}(X) = \sigma^2 = 1249^2 = 1\,560\,001\)</p>
+          <p>\(E(X^2) = 1\,560\,001 + 2800^2 = 1\,560\,001 + 7\,840\,000 = \mathbf{9\,400\,001} \approx 9{,}4M\$\)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-hard">Hard</span>
+        <span class="exercise-title">Ex 6 – Flash Sale: CDF and Probabilities</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Lors d'une vente flash d'1 heure, le nombre de commandes X est equally probable entre 10, 11, 12, 13, 14 et 15.</p>
+        <p>a) Justifie la distribution uniforme. b) Construis la CDF. c) Calcule P(X ≤ 12), P(X > 13), et P(11 < X ≤ 14).</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p><strong>a)</strong> Distribution uniforme car chaque nombre de commandes a la same probability 1/6.</p>
+          <p><strong>b)</strong> CDF :</p>
+          <table><tr><th>x</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr>
+          <tr><td>F(x)</td><td>1/6</td><td>2/6</td><td>3/6</td><td>4/6</td><td>5/6</td><td>1</td></tr></table>
+          <p><strong>c)</strong> \(P(X \leq 12) = F(12) = 3/6 = \mathbf{0{,}5}\)
+          <br>\(P(X > 13) = 1 - F(13) = 1 - 4/6 = 2/6 \approx \mathbf{0{,}333}\)
+          <br>\(P(11 < X \leq 14) = F(14) - F(11) = 5/6 - 2/6 = 3/6 = \mathbf{0{,}5}\)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHAPTER 3 ===== -->
+<div id="ch3" class="chapter-panel">
+  <div class="tab-content active" id="ch3-cours">
+    <div class="intro-banner">
+      <h2>Chapter 3 – Conditional Probability & Formule de Bayes</h2>
+      <p>Does advertising (Ads) increase the probability de success d'un produit ? Si le produit est un success, quelle est la probability que l'entreprise avait fait de la pub ? Ce chapitre answers à ces questions.</p>
+    </div>
+
+    <div class="section-title">3.1 Conditional Probability</div>
+    <div class="formula-box"><div class="box-title">📐 Formal Definition</div>
+    <p>La probability de \(E\) sachant que \(F\) s'est produit (avec \(P(F) \neq 0\)) :</p>
+    <p>\[P(E|F) = \frac{P(E \cap F)}{P(F)}\]</p>
+    <p>→ La probability de l'intersection, divided par la probability de la condition.</p></div>
+
+    <div class="notice-box"><div class="box-title">💡 Intuition – Espace Reduced</div>
+    <p>When we "condition" sur l'event F, we reduce the sample space to F. The probability of E becomes the proportion of F that is also in E.</p>
+    <p>Example: P(arriver en retard | il neige) est different de P(arriver en retard). La neige reduced notre espace d'analyse aux days de neige.</p></div>
+
+    <div class="definition-box"><div class="box-title">📌 Loi de Multiplication</div>
+    <p>\[P(E \cap F) = P(F) \cdot P(E|F) = P(E) \cdot P(F|E)\]</p></div>
+
+    <div class="section-title">3.2 Independent Events</div>
+    <div class="definition-box"><div class="box-title">📌 Independence</div>
+    <p>E et F sont independent si : \(P(E|F) = P(E)\) ou \(P(F|E) = P(F)\)</p>
+    <p>La connaissance de F ne change pas la probability de E.</p>
+    <p>→ Conséquence : \(P(E \cap F) = P(E) \cdot P(F)\)</p></div>
+
+    <div class="warning-box"><div class="box-title">⚠️ Do Not Confuse!</div>
+    <p><strong>Mutuellement exclusifs ≠ Independent</strong><br>
+    • Mutuellement exclusifs : \(P(E \cap F) = 0\) — ils ne peuvent pas se produire ensemble<br>
+    • Independent : la survenue de l'un ne change pas la proba de l'autre</p></div>
+
+    <div class="section-title">3.3 Probability Tree</div>
+    <div class="definition-box"><div class="box-title">📌 Probability Tree</div>
+    <p>Un outil visuel pour les experiments randoms sequentials. On multiplie les probabilitys le long des branches pour obtenir la probability d'un chemin.</p>
+    <p>La sum de toutes les feuilles = 1.</p></div>
+
+    <div class="section-title">3.4 Law of Total Probability</div>
+    <div class="formula-box"><div class="box-title">📐 Loi de Probability Totale</div>
+    <p>\[P(T) = P(T|D)P(D) + P(T|D')P(D')\]</p>
+    <p>Plus generalment : \(P(T) = \sum_i P(T|A_i) P(A_i)\)</p>
+    <p>Utile quand on knows P(T|D) mais pas P(T) directement.</p></div>
+
+    <div class="section-title">3.5 Bayes' Formula</div>
+    <div class="formula-box"><div class="box-title">📐 Formule de Bayes</div>
+    <p>\[P(A|H) = \frac{P(A) \cdot P(H|A)}{P(H)}\]</p>
+    <p>Permet d'"inverser" la condition : si on knows P(H|A) et on veut P(A|H).</p>
+    <ul>
+    <li><strong>Probability a priori</strong> P(A) : avant d'observer H</li>
+    <li><strong>Probability a posteriori</strong> P(A|H) : after avoir observed H</li>
+    <li><strong>Bayesian Updating</strong> : on met à jour nos croyances avec les nouvelles observations</li>
+    </ul></div>
+
+    <div class="notice-box"><div class="box-title">💡 Example: Covid-19 Test</div>
+    <p>P(maladie) = 0,08. P(test+|malade) = 0,95. P(test+|sain) = 0,03.</p>
+    <p>Si test positive, quelle est la probability d'be vraiment malade ?</p>
+    <p>P(T) = 0,95×0,08 + 0,03×0,92 = 0,076 + 0,0276 = 0,1036</p>
+    <p>P(malade|T+) = (0,08 × 0,95) / 0,1036 ≈ 0,733 = 73,3%</p></div>
+  </div>
+
+  <div class="tab-content" id="ch3-exos">
+    <div class="section-title">Exercices – Chapter 3</div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-easy">Easy</span>
+        <span class="exercise-title">Ex 1 – Coffee and Croissant (Cond. Prob.)</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Dans un coffee shop : P(Co|Cr) = 0,8 ; P(Co|Cr') = 0,05 ; P(Cr) = 0,7. (Co = a pris un coffee, Cr = a pris un croissant)</p>
+        <p>Your friend a bought un coffee. Quelle est la probability qu'il ait aussi pris un croissant ?</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <div class="step"><div class="step-num">1</div><div class="step-content">P(Co ∩ Cr) = P(Co|Cr) × P(Cr) = 0,8 × 0,7 = 0,56</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content">P(Co) par la loi de probability totale : 0,8×0,7 + 0,05×0,3 = 0,56 + 0,015 = 0,575</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content">\(P(Cr|Co) = \frac{P(Cr \cap Co)}{P(Co)} = \frac{0{,}56}{0{,}575} \approx \mathbf{0{,}974}\)</div></div>
+          <p>S'il a pris un coffee, il y a ~97,4% de chance qu'il ait aussi pris un croissant !</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-medium">Medium</span>
+        <span class="exercise-title">Ex 2 – Advertising and Product Success</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Pour un produit : P(H) = 1/3 ; P(H|Ads) = 5/12 ; P(Ads) = 1/2.</p>
+        <p>Si le produit est un success (H), quelle est la probability que l'entreprise avait fait de la pub ? Comparer P(Ads|H) avec P(Ads).</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>Formule de Bayes : \(P(Ads|H) = \frac{P(Ads) \cdot P(H|Ads)}{P(H)} = \frac{\frac{1}{2} \times \frac{5}{12}}{\frac{1}{3}} = \frac{\frac{5}{24}}{\frac{1}{3}} = \frac{5}{24} \times 3 = \frac{5}{8} = 0{,}625\)</p>
+          <p>P(Ads) = 0,5 < P(Ads|H) = 0,625. Observer un success augmente la probability que l'entreprise avait fait de la pub.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-medium">Medium</span>
+        <span class="exercise-title">Ex 3 – Independence: Verification</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>La matrice de probabilitys jointes pour les results d'un produit (H, M, F) et la weather (W, W') est :</p>
+        <table><tr><th></th><th>H</th><th>M</th><th>F</th><th>Total</th></tr>
+        <tr><td><strong>W</strong></td><td>1/6</td><td>1/6</td><td>1/6</td><td>1/2</td></tr>
+        <tr><td><strong>W'</strong></td><td>1/6</td><td>1/6</td><td>1/6</td><td>1/2</td></tr>
+        <tr><td><strong>Total</strong></td><td>1/3</td><td>1/3</td><td>1/3</td><td>1</td></tr></table>
+        <p>Calcule P(H|W) et P(W|H). Verify si H et W sont independent.</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>\(P(H|W) = \frac{P(H \cap W)}{P(W)} = \frac{1/6}{1/2} = \frac{1}{3} = P(H)\) ✓</p>
+          <p>\(P(W|H) = \frac{P(W \cap H)}{P(H)} = \frac{1/6}{1/3} = \frac{1}{2} = P(W)\) ✓</p>
+          <p><strong>H et W sont independent</strong> : la weather n'influence pas le success du produit (c'est logique si le produit est une printer 3D !).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-hard">Hard</span>
+        <span class="exercise-title">Ex 4 – Full Covid-19 Test</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>D = avoir le Covid. T = test positive. P(D) = 0,08. P(T|D) = 0,95. P(T|D') = 0,03.</p>
+        <p>a) Construis l'arbre de probability. b) Calcule P(T). c) Calcule P(D|T). d) Le test est-il vraiment bon ?</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p><strong>b)</strong> Loi de probability totale :<br>
+          \(P(T) = P(T|D)P(D) + P(T|D')P(D') = 0{,}95 \times 0{,}08 + 0{,}03 \times 0{,}92\)
+          \(= 0{,}076 + 0{,}0276 = 0{,}1036\)</p>
+          <p><strong>c)</strong> Bayes : \(P(D|T) = \frac{P(D) \cdot P(T|D)}{P(T)} = \frac{0{,}08 \times 0{,}95}{0{,}1036} = \frac{0{,}076}{0{,}1036} \approx \mathbf{73{,}4\%}\)</p>
+          <p><strong>d)</strong> Despite un rate de success de 95%, si on teste positive, il y a seulement 73% de chance d'be vraiment malade. Cela s'explique par le fait que la maladie est rare (8%). Un test positive peut souvent be un "faux positive". Le test n'est pas parfait.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-hard">Hard</span>
+        <span class="exercise-title">Ex 5 – Public Transport Disruption</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>You observes que plusieurs students arrivent en retard. You suspectes une perturbation des transports. P(D) = 0,05 (perturbation), P(L|D) = 0,7 (retard si perturbation), P(L|D') = 0,1 (retard si pas de perturbation). Plusieurs students arrivent en retard (L). Calcule P(D|L).</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>\(P(L) = P(L|D)P(D) + P(L|D')P(D') = 0{,}7 \times 0{,}05 + 0{,}1 \times 0{,}95 = 0{,}035 + 0{,}095 = 0{,}13\)</p>
+          <p>\(P(D|L) = \frac{P(D) \cdot P(L|D)}{P(L)} = \frac{0{,}05 \times 0{,}7}{0{,}13} = \frac{0{,}035}{0{,}13} \approx \mathbf{26{,}9\%}\)</p>
+          <p>Before observing delays, the probability of a disruption was 5%. After observing delays, it rises to ~27%. C'est la Bayesian updating !</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHAPTER 4 ===== -->
+<div id="ch4" class="chapter-panel">
+  <div class="tab-content active" id="ch4-cours">
+    <div class="intro-banner">
+      <h2>Chapter 4 – Combinatoires & Binomial Distribution</h2>
+      <p>You fabriques des printers 3D. La probability qu'une printer soit defective est 5%. Quelle est la probability d'avoir plus de 2 printers defectives sur 10 produites ?</p>
+    </div>
+
+    <div class="section-title">4.1 Fundamental Counting Principle</div>
+    <div class="formula-box"><div class="box-title">📐 Principe de Comptage</div>
+    <p>Si une procédure a \(k\) étapes, et l'étape \(i\) a \(n_i\) possibilities, le nombre total de possibilities est :</p>
+    <p>\[n_1 \times n_2 \times \cdots \times n_k\]</p>
+    <p><strong>Example:</strong> 2 coins + 1 dé = 2×2×6 = 24 results possibles.</p></div>
+
+    <div class="section-title">4.2 Combinations</div>
+    <div class="formula-box"><div class="box-title">📐 Combination Formula</div>
+    <p>\[C_n^r = \binom{n}{r} = \frac{n!}{r!(n-r)!}\]</p>
+    <p>Se lit "n choisir r" : nombre de ways de choisir r elements parmi n, <strong>sans tenir compte de order</strong>.</p>
+    <p><strong>Note:</strong> \(n! = n \times (n-1) \times \cdots \times 2 \times 1\), et \(0! = 1\).</p>
+    <p><strong>Example:</strong> \(C_5^2 = \frac{5!}{2! \times 3!} = \frac{120}{2 \times 6} = 10\) ways de choisir 2 printers defectives parmi 5.</p></div>
+
+    <div class="section-title">4.3 Bernoulli Trial</div>
+    <div class="definition-box"><div class="box-title">📌 Bernoulli Trial</div>
+    <p>A random experiment avec exactement 2 results : "success" (probability \(p\)) et "failure" (probability \(q = 1-p\)).</p>
+    <p>Les trials sont <strong>independentes</strong> et \(p\) reste <strong>constant</strong>.</p>
+    <p>Example: tester une printer = success (defective, p=0,05) ou failure (bonne, q=0,95).</p></div>
+
+    <div class="section-title">4.4 Binomial Distribution</div>
+    <div class="formula-box"><div class="box-title">📐 Binomial Distribution – PMF</div>
+    <p>X = nombre de success en n trials de Bernoulli independentes :</p>
+    <p>\[P(X = x) = \binom{n}{x} p^x q^{n-x}\]</p>
+    <p>avec \(q = 1-p\) et \(x \in \{0, 1, \ldots, n\}\)</p></div>
+
+    <div class="formula-box"><div class="box-title">📐 Binomial Mean and Variance</div>
+    <p>\[E(X) = np \qquad \text{Var}(X) = npq \qquad \sigma = \sqrt{npq}\]</p>
+    <p><strong>Example:</strong> 10 printers, p=0,05 : \(E(X) = 10 \times 0{,}05 = 0{,}5\) printer defective par jour.</p></div>
+
+    <div class="notice-box"><div class="box-title">💡 Building the Formula</div>
+    <p>Pour x success parmi n trials :</p>
+    <ul>
+    <li><strong>Combinaisons :</strong> \(\binom{n}{x}\) ways de placer x success parmi n positions</li>
+    <li><strong>Probability d'un arrangement :</strong> \(p^x q^{n-x}\) (independence → on multiplie)</li>
+    <li><strong>Total :</strong> \(\binom{n}{x} p^x q^{n-x}\)</li>
+    </ul></div>
+
+    <div class="definition-box"><div class="box-title">📌 Approche Classique des Probability</div>
+    <p>Quand tous les results sont equally probable : \(P(A) = \frac{\#A}{\#S}\)</p>
+    <p>Par exemple, si \(S = \{H, M, F\}\) avec équiprobability : \(P(H) = \frac{1}{3}\)</p></div>
+  </div>
+
+  <div class="tab-content" id="ch4-exos">
+    <div class="section-title">Exercices – Chapter 4</div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-easy">Easy</span>
+        <span class="exercise-title">Ex 1 – Counting: MCQ and Dice</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>a) You lances 2 coins et 1 dé. Quelle est la probability d'obtenir {Pile, Pile, 6} ?</p>
+        <p>b) Un QCM a 10 questions avec 4 choix chacune. Combien de ways de answer au QCM existe-t-il ?</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p><strong>a)</strong> Total = 2×2×6 = 24. P(P,P,6) = 1/24 ≈ 0,0417.</p>
+          <p><strong>b)</strong> \(4^{10} = 1\,048\,576\) ways differentes de answer.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-easy">Easy</span>
+        <span class="exercise-title">Ex 2 – Printer Combinations</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>You select 5 printers. Calcule le nombre de ways d'avoir :</p>
+        <p>a) 0 printer defective. b) 1 defective. c) 2 defectives. Utilise la formule des combinaisons.</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p><strong>a)</strong> \(C_5^0 = \frac{5!}{0! \times 5!} = 1\) façon (toutes bonnes)</p>
+          <p><strong>b)</strong> \(C_5^1 = \frac{5!}{1! \times 4!} = 5\) ways</p>
+          <p><strong>c)</strong> \(C_5^2 = \frac{5!}{2! \times 3!} = \frac{120}{2 \times 6} = 10\) ways</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-medium">Medium</span>
+        <span class="exercise-title">Ex 3 – Quality Control: Binomial Probabilities</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Your production line manufactures 10 printers par jour. La probability d'une printer defective est p = 5%.</p>
+        <p>a) Calcule P(X > 2) : probability d'avoir plus de 2 defects. b) E(X) et σ(X).</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p><strong>a)</strong> \(P(X > 2) = 1 - P(X=0) - P(X=1) - P(X=2)\)</p>
+          <p>\(P(X=0) = C_{10}^0 (0{,}05)^0 (0{,}95)^{10} = 0{,}5987\)</p>
+          <p>\(P(X=1) = C_{10}^1 (0{,}05)^1 (0{,}95)^9 = 10 \times 0{,}05 \times 0{,}6302 = 0{,}3151\)</p>
+          <p>\(P(X=2) = C_{10}^2 (0{,}05)^2 (0{,}95)^8 = 45 \times 0{,}0025 \times 0{,}6634 = 0{,}0746\)</p>
+          <p>\(P(X > 2) = 1 - 0{,}5987 - 0{,}3151 - 0{,}0746 = \mathbf{0{,}0116}\) ≈ 1,16%</p>
+          <p><strong>b)</strong> \(E(X) = np = 10 \times 0{,}05 = \mathbf{0{,}5}\) printer
+          <br>\(\sigma = \sqrt{npq} = \sqrt{10 \times 0{,}05 \times 0{,}95} = \sqrt{0{,}475} \approx \mathbf{0{,}689}\) printer</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-hard">Hard</span>
+        <span class="exercise-title">Ex 4 – Full Binomial Distribution</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Un test marketing shows que 30% des customers contacted buysnt le produit (p = 0,30). You contactes n = 5 customers.</p>
+        <p>a) Construis la table PMF completee pour X = 0, 1, 2, 3, 4, 5. b) Calcule la CDF. c) Calcule P(X ≥ 2). d) Calcule E(X) et σ(X).</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>p = 0,3 ; q = 0,7 ; n = 5</p>
+          <table><tr><th>x</th><th>C(5,x)</th><th>p^x</th><th>q^(5-x)</th><th>P(X=x)</th><th>F(x)</th></tr>
+          <tr><td>0</td><td>1</td><td>1</td><td>0,1681</td><td>0,1681</td><td>0,1681</td></tr>
+          <tr><td>1</td><td>5</td><td>0,3</td><td>0,2401</td><td>0,3602</td><td>0,5283</td></tr>
+          <tr><td>2</td><td>10</td><td>0,09</td><td>0,343</td><td>0,3087</td><td>0,8370</td></tr>
+          <tr><td>3</td><td>10</td><td>0,027</td><td>0,49</td><td>0,1323</td><td>0,9693</td></tr>
+          <tr><td>4</td><td>5</td><td>0,0081</td><td>0,7</td><td>0,0284</td><td>0,9977</td></tr>
+          <tr><td>5</td><td>1</td><td>0,00243</td><td>1</td><td>0,0024</td><td>1,000</td></tr></table>
+          <p><strong>c)</strong> P(X ≥ 2) = 1 - F(1) = 1 - 0,5283 = <strong>0,4717</strong></p>
+          <p><strong>d)</strong> E(X) = 5×0,3 = <strong>1,5</strong> customer ; σ = √(5×0,3×0,7) = √1,05 ≈ <strong>1,025</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHAPTER 5 ===== -->
+<div id="ch5" class="chapter-panel">
+  <div class="tab-content active" id="ch5-cours">
+    <div class="intro-banner">
+      <h2>Chapter 5 – Bivariate Distributions</h2>
+      <p>E!Coffee! wants to know if customer satisfaction is linked to number of purchases. Pour cela, we study two random variables jointly.</p>
+    </div>
+
+    <div class="section-title">5.1 Joint Distribution</div>
+    <div class="definition-box"><div class="box-title">📌 Joint PMF</div>
+    <p>\(f_{XY}(x,y) = P(X=x, Y=y)\) : probability que X=x ET Y=y simultaneously.</p>
+    <p>Properties : toutes les probabilitys ≥ 0, et leur sum = 1.</p></div>
+
+    <div class="section-title">5.2 Marginal Distributions</div>
+    <div class="formula-box"><div class="box-title">📐 Computing Marginals</div>
+    <p>\[f_X(x) = \sum_y f_{XY}(x,y) \qquad f_Y(y) = \sum_x f_{XY}(x,y)\]</p>
+    <p>We "sum out" the other variable to recover the distribution of a single variable.</p></div>
+
+    <div class="section-title">5.3 Conditional Distribution</div>
+    <div class="formula-box"><div class="box-title">📐 Conditional PMF</div>
+    <p>\[f_{X|Y}(x|y) = \frac{f_{XY}(x,y)}{f_Y(y)}\]</p>
+    <p>X et Y sont <strong>independent</strong> si \(f_{XY}(x,y) = f_X(x) \cdot f_Y(y)\) pour toutes les valeurs.</p></div>
+
+    <div class="section-title">5.4 Covariance and Correlation</div>
+    <div class="formula-box"><div class="box-title">📐 Covariance</div>
+    <p>\[\text{Cov}(X,Y) = E(XY) - \mu_X \mu_Y = \sum_x \sum_y xy \cdot f_{XY}(x,y) - \mu_X \mu_Y\]</p>
+    <p>• Cov > 0 : association positive (X et Y augmentent ensemble)</p>
+    <p>• Cov < 0 : association negative</p>
+    <p>• Cov = 0 : pas d'association linear (mais peut ne pas signifier independence !)</p></div>
+
+    <div class="formula-box"><div class="box-title">📐 Correlation</div>
+    <p>\[\rho = \text{Corr}(X,Y) = \frac{\text{Cov}(X,Y)}{\sigma_X \sigma_Y}\]</p>
+    <p>Toudays entre -1 et +1. Sans unit. Mesure l'association <strong>linear</strong>.</p></div>
+
+    <div class="warning-box"><div class="box-title">⚠️ Correlation ≠ Independence</div>
+    <p>Independence → Correlation = 0. Mais Correlation = 0 ⇏ Independence !<br>
+    Il peut exister une relation non-linear entre X et Y same si leur correlation est zero.</p></div>
+
+    <div class="section-title">5.5 Law of Iterated Expectations</div>
+    <div class="formula-box"><div class="box-title">📐 Law of Iterated Expectations</div>
+    <p>\[E(X) = E[E(X|Y)] = \sum_y E(X|Y=y) \cdot P(Y=y)\]</p>
+    <p>L'expected value inconditionnelle = expected value des expected values conditionnelles. Useful for decomposing a complex problem.</p></div>
+  </div>
+
+  <div class="tab-content" id="ch5-exos">
+    <div class="section-title">Exercices – Chapter 5</div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-easy">Easy</span>
+        <span class="exercise-title">Ex 1 – Independent Variables: Multiplication</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>X = nombre de customers par heure (dist. marginale) et Y = nombre de produits defective boughts par heure (dist. marginale) sont <strong>independent</strong>.</p>
+        <table><tr><th>x</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+        <tr><td>P(X=x)</td><td>0,1</td><td>0,2</td><td>0,3</td><td>0,4</td></tr></table>
+        <table><tr><th>y</th><th>0</th><th>1</th><th>2</th></tr>
+        <tr><td>P(Y=y)</td><td>0,7</td><td>0,2</td><td>0,1</td></tr></table>
+        <p>Construis la table de distribution jointe.</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>Puisque X et Y sont independent : \(f_{XY}(x,y) = f_X(x) \cdot f_Y(y)\)</p>
+          <table><tr><th></th><th>y=0</th><th>y=1</th><th>y=2</th></tr>
+          <tr><td><strong>x=0</strong></td><td>0,07</td><td>0,02</td><td>0,01</td></tr>
+          <tr><td><strong>x=1</strong></td><td>0,14</td><td>0,04</td><td>0,02</td></tr>
+          <tr><td><strong>x=2</strong></td><td>0,21</td><td>0,06</td><td>0,03</td></tr>
+          <tr><td><strong>x=3</strong></td><td>0,28</td><td>0,08</td><td>0,04</td></tr></table>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-medium">Medium</span>
+        <span class="exercise-title">Ex 2 – E!Coffee! Customer Satisfaction</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Distribution jointe de X = purchases/months et Y = satisfaction (1=faible, 2=moyen, 3=high) :</p>
+        <table><tr><th></th><th>x=0</th><th>x=1</th><th>x=2</th><th>x=3</th></tr>
+        <tr><td>y=1</td><td>0,08</td><td>0,05</td><td>0,04</td><td>0</td></tr>
+        <tr><td>y=2</td><td>0,03</td><td>0,10</td><td>0,12</td><td>0,05</td></tr>
+        <tr><td>y=3</td><td>0,02</td><td>0,14</td><td>0,22</td><td>0,15</td></tr></table>
+        <p>a) Calcule les distributions marginales. b) Calcule P(X=0|Y=3) et P(X=3|Y=3). c) X et Y sont-ils independent ? Justifie.</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p><strong>a)</strong> Marginale de X : P(X=0)=0,13 ; P(X=1)=0,29 ; P(X=2)=0,38 ; P(X=3)=0,20<br>
+          Marginale de Y : P(Y=1)=0,17 ; P(Y=2)=0,30 ; P(Y=3)=0,53</p>
+          <p><strong>b)</strong> \(P(X=0|Y=3) = \frac{0{,}02}{0{,}53} \approx 0{,}038\) (very peu d'purchases pour les very satisfaits)<br>
+          \(P(X=3|Y=3) = \frac{0{,}15}{0{,}53} \approx 0{,}283\) (plus d'purchases pour les very satisfaits)</p>
+          <p><strong>c)</strong> Non independent : P(X=0|Y=3) ≈ 0,038 ≠ P(X=0) = 0,13 → la satisfaction influence le nombre d'purchases.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-medium">Medium</span>
+        <span class="exercise-title">Ex 3 – Covariance and Correlation</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Avec la same table E!Coffee! (Ex 2) : E(X) = 1,65 et E(Y) = 2,36. Calcule Cov(X,Y) et Corr(X,Y). (σ(X) = 0,942, σ(Y) = 0,755)</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>\(E(XY) = \sum_{x,y} xy \cdot f_{XY}(x,y)\)</p>
+          <p>= 0×1×0,08 + 0×2×0,03 + 0×3×0,02 + 1×1×0,05 + 1×2×0,10 + 1×3×0,14 + 2×1×0,04 + 2×2×0,12 + 2×3×0,22 + 3×2×0,05 + 3×3×0,15 = 4,21</p>
+          <p>\(\text{Cov}(X,Y) = E(XY) - \mu_X \mu_Y = 4{,}21 - 1{,}65 \times 2{,}36 = 4{,}21 - 3{,}894 = \mathbf{0{,}316}\)</p>
+          <p>\(\rho = \frac{0{,}316}{0{,}942 \times 0{,}755} = \frac{0{,}316}{0{,}711} \approx \mathbf{0{,}44}\)</p>
+          <p>Correlation positive moderatee : plus la satisfaction est highe, plus il y a d'purchases. Mais correlation ≠ causality !</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-hard">Hard</span>
+        <span class="exercise-title">Ex 4 – Training and Production Errors</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Distribution jointe de X = days de formation (1,2,3) et Y = errors de production (0,1,2) :</p>
+        <table><tr><th></th><th>X=1</th><th>X=2</th><th>X=3</th></tr>
+        <tr><td>Y=0</td><td>0,05</td><td>0,10</td><td>0,15</td></tr>
+        <tr><td>Y=1</td><td>0,10</td><td>0,15</td><td>0,10</td></tr>
+        <tr><td>Y=2</td><td>0,20</td><td>0,10</td><td>0,05</td></tr></table>
+        <p>a) Calcule les marginales et E(X), E(Y), σ(X), σ(Y). b) X et Y sont-ils independent ? c) Cov(X,Y) et Corr(X,Y).</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p><strong>a)</strong> f_X : P(X=1)=0,35 ; P(X=2)=0,35 ; P(X=3)=0,30<br>
+          f_Y : P(Y=0)=0,30 ; P(Y=1)=0,35 ; P(Y=2)=0,35<br>
+          E(X) = 1(0,35)+2(0,35)+3(0,30) = 1,95 days<br>
+          E(Y) = 0(0,30)+1(0,35)+2(0,35) = 1,05 errors<br>
+          Var(X) = 1²(0,35)+2²(0,35)+3²(0,30) - 1,95² = 4,25 - 3,8025 = 0,4475 → σ(X) ≈ 0,669<br>
+          Var(Y) = 0²(0,30)+1²(0,35)+2²(0,35) - 1,05² = 1,75 - 1,1025 = 0,6475 → σ(Y) ≈ 0,805</p>
+          <p><strong>b)</strong> Let us verify pour X=1, Y=0 : f(1,0)=0,05 ; f_X(1)×f_Y(0)=0,35×0,30=0,105 ≠ 0,05. <strong>Non independent.</strong></p>
+          <p><strong>c)</strong> E(XY) = 1×0×0,05 + 1×1×0,10 + 1×2×0,20 + 2×0×0,10 + 2×1×0,15 + 2×2×0,10 + 3×0×0,15 + 3×1×0,10 + 3×2×0,05 = 0+0,10+0,40+0+0,30+0,40+0+0,30+0,30 = 1,80<br>
+          Cov(X,Y) = 1,80 - 1,95×1,05 = 1,80 - 2,0475 = <strong>-0,2475</strong><br>
+          Corr(X,Y) = -0,2475 / (0,669×0,805) ≈ <strong>-0,459</strong><br>
+          Correlation negative : plus de formation → moins d'errors ! C'est consistent intuitivement.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-hard">Hard</span>
+        <span class="exercise-title">Ex 5 – Law of Iterated Expectations: GDP</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Si la guerre en Ukraine s'stops (30% de chance), la global growth peut be 2% (prob. 0,3), 4% (0,4) ou 5% (0,3). Si la guerre continue, la growth peut be -1% (0,2), 1% (0,3) ou 3% (0,5). Calcule la global growth attendue via la loi des expected values iterated.</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>Y = 0 si guerre stopped, Y = 1 si continue. P(Y=0) = 0,30, P(Y=1) = 0,70.</p>
+          <p>E(X|Y=0) = 2%(0,3) + 4%(0,4) + 5%(0,3) = 0,6+1,6+1,5 = 3,7%</p>
+          <p>E(X|Y=1) = -1%(0,2) + 1%(0,3) + 3%(0,5) = -0,2+0,3+1,5 = 1,6%</p>
+          <p>\(E(X) = E[E(X|Y)] = E(X|Y=0) \times P(Y=0) + E(X|Y=1) \times P(Y=1)\)
+          = 3,7% × 0,3 + 1,6% × 0,7 = 1,11% + 1,12% = <strong>2,23% de global growth</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHAPTER 6 ===== -->
+<div id="ch6" class="chapter-panel">
+  <div class="tab-content active" id="ch6-cours">
+    <div class="intro-banner">
+      <h2>Chapter 6 – Integrals</h2>
+      <p>Integrals transform rates (€/jour, €/unit) en torate (€). C'est l'outil mathematical pour passer du "par jour" au "total".</p>
+    </div>
+
+    <div class="section-title">6.1 Intuition: Rates → Totals</div>
+    <div class="notice-box"><div class="box-title">💡 Core Intuition</div>
+    <p>Si your CA est de f(t) euros/jour, le CA total entre le jour a et le jour b est : \(\int_a^b f(t)\,dt\)</p>
+    <p>The integral is the <strong>area under the curve</strong>. If f(t) is revenue per day, the integral = total revenue.</p>
+    <ul>
+    <li>Marginal cost (€/unit) → integral = total cost (€)</li>
+    <li>Revenue per day (€/day) → integral = total revenue (€)</li>
+    <li>Trafic web par heure (visits/h) → integral = total de visits</li>
+    </ul></div>
+
+    <div class="section-title">6.2 The 6 Integration Rules</div>
+    <div class="formula-box"><div class="box-title">📐 Rule 1: Constant</div>
+    <p>\[\int k\,dx = kx + C\]</p>
+    <p>Example: consultant at 150€/h: \(\int 150\,dt = 150t + C\)</p></div>
+
+    <div class="formula-box"><div class="box-title">📐 Rule 2: Power</div>
+    <p>\[\int x^a\,dx = \frac{x^{a+1}}{a+1} + C \quad (a \neq -1)\]</p>
+    <p>Example: \(\int 4x^2\,dx = \frac{4x^3}{3} + C\)</p></div>
+
+    <div class="formula-box"><div class="box-title">📐 Rule 3: Logarithm</div>
+    <p>\[\int \frac{1}{x}\,dx = \ln|x| + C\]</p>
+    <p>Example: \(\int \frac{5}{x}\,dx = 5\ln|x| + C\)</p></div>
+
+    <div class="formula-box"><div class="box-title">📐 Rule 4a & 4b: Exponential</div>
+    <p>\[\int e^x\,dx = e^x + C \qquad \int e^{ax}\,dx = \frac{1}{a}e^{ax} + C\]</p>
+    <p>Example: \(\int e^{2x}\,dx = \frac{1}{2}e^{2x} + C\)</p></div>
+
+    <div class="formula-box"><div class="box-title">📐 Rule 5: Scalar Multiple</div>
+    <p>\[\int k\cdot f(x)\,dx = k\int f(x)\,dx\]</p></div>
+
+    <div class="formula-box"><div class="box-title">📐 Rule 6: Sum / Difference</div>
+    <p>\[\int [f(x) \pm g(x)]\,dx = \int f(x)\,dx \pm \int g(x)\,dx\]</p></div>
+
+    <div class="section-title">6.3 Definite Integral</div>
+    <div class="formula-box"><div class="box-title">📐 Fundamental Theorem of Calculus</div>
+    <p>Si F est l'antiderivative de f :</p>
+    <p>\[\int_a^b f(x)\,dx = F(b) - F(a)\]</p>
+    <p>C'est l'aire sous la courbe de f entre a et b.</p></div>
+
+    <div class="section-title">6.4 Initial Condition</div>
+    <div class="definition-box"><div class="box-title">📌 Finding the Constant C</div>
+    <p>Quand on integrate, on obtient \(F(x) + C\). Pour trouver C, on uses une condition initiale :<br>
+    "Le cost initial est 1000€" → \(F(0) = 1000\) → on résout pour C.</p></div>
+  </div>
+
+  <div class="tab-content" id="ch6-exos">
+    <div class="section-title">Exercices – Chapter 6</div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-easy">Easy</span>
+        <span class="exercise-title">Ex 1 – Integrals indefineds (pratique)</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Calcule les integrals suivantes :</p>
+        <p>a) \(\int 7\,dx\) &nbsp;&nbsp; b) \(\int 4x^2\,dx\) &nbsp;&nbsp; c) \(\int \frac{5}{x}\,dx\) &nbsp;&nbsp; d) \(\int e^{2x}\,dx\) &nbsp;&nbsp; e) \(\int (x^2 + 3x)\,dx\) &nbsp;&nbsp; f) \(\int \left(e^x + \frac{1}{x}\right)dx\)</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>a) \(7x + C\) &nbsp;&nbsp; b) \(\frac{4x^3}{3} + C\) &nbsp;&nbsp; c) \(5\ln|x| + C\)</p>
+          <p>d) \(\frac{1}{2}e^{2x} + C\) &nbsp;&nbsp; e) \(\frac{x^3}{3} + \frac{3x^2}{2} + C\) &nbsp;&nbsp; f) \(e^x + \ln|x| + C\)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-easy">Easy</span>
+        <span class="exercise-title">Ex 2 – Consultant with Fixed Cost</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Un consultant facture 150€/heure. Les frais administratifs fixes sont 200€.</p>
+        <p>a) Integrate f(t) = 150. b) Trouve C en utilisant F(0) = 200. c) Calcule le cost total pour 8 hours.</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p><strong>a)</strong> F(t) = 150t + C</p>
+          <p><strong>b)</strong> F(0) = 150×0 + C = 200 → C = 200</p>
+          <p><strong>c)</strong> F(t) = 150t + 200. F(8) = 150×8 + 200 = 1200 + 200 = <strong>1400€</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-medium">Medium</span>
+        <span class="exercise-title">Ex 3 – Total Revenue First Week</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>La fonction de revenu par jour est f(t) = 2 + t (en milliers d'€, t en days). Calcule le revenu total entre le jour 0 et le jour 4.</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>\(\int_0^4 (2+t)\,dt = \left[2t + \frac{t^2}{2}\right]_0^4 = \left(8 + 8\right) - 0 = \mathbf{16\,000€}\)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-medium">Medium</span>
+        <span class="exercise-title">Ex 4 – Marketing Campaign: Net Profit</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Une campagne digitale de 6 weeks generates v(t) = 800t visits additional/semaine. Chaque visite generates 0,50€ de profit. La campagne coste 5 000€/semaine.</p>
+        <p>a) Calcule le total de visits sur 6 weeks. b) Calcule le profit total generated. c) Calcule le cost total. d) Calcule le profit net. La campagne est-elle rentable ?</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p><strong>a)</strong> \(\int_0^6 800t\,dt = \left[400t^2\right]_0^6 = 400 \times 36 = \mathbf{14\,400}\) visits</p>
+          <p><strong>b)</strong> Profit = 0,50 × 14 400 = <strong>7 200€</strong></p>
+          <p><strong>c)</strong> Cost = 5 000 × 6 = <strong>30 000€</strong></p>
+          <p><strong>d)</strong> Profit net = 7 200 - 30 000 = <strong>-22 800€</strong> → La campagne n'est PAS rentable sur 6 weeks.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-hard">Hard</span>
+        <span class="exercise-title">Ex 5 – Improper Integral</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Calcule l'integral impropre : \(\int_0^{+\infty} 5e^{-2x}\,dx\)</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>Antiderivative : \(\int 5e^{-2x}\,dx = 5 \times \frac{-1}{2}e^{-2x} = -\frac{5}{2}e^{-2x} + C\)</p>
+          <p>\(\int_0^{+\infty} 5e^{-2x}\,dx = \left[-\frac{5}{2}e^{-2x}\right]_0^{+\infty} = 0 - \left(-\frac{5}{2}\right) = \mathbf{\frac{5}{2} = 2{,}5}\)</p>
+          <p>Note: \(\lim_{x\to\infty} e^{-2x} = 0\).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-hard">Hard</span>
+        <span class="exercise-title">Ex 6 – Average Cost via Integral</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Cost marginal : MC(q) = 4 + q/10, pour q ∈ [0, 10].</p>
+        <p>a) Calcule le cost moyen pour 10 produits via la geometry. b) Calcule le cost moyen via l'integral (cost total / 10). Verify que les answers sont identiques.</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p><strong>a)</strong> MC est linear : MC(0) = 4, MC(10) = 5. Cost moyen = moyenne = (4+5)/2 = <strong>4,50€</strong></p>
+          <p><strong>b)</strong> \(\frac{1}{10}\int_0^{10}\left(4 + \frac{q}{10}\right)dq = \frac{1}{10}\left[4q + \frac{q^2}{20}\right]_0^{10} = \frac{1}{10}(40 + 5) = \frac{45}{10} = \mathbf{4{,}50€}\) ✓</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHAPTER 7 ===== -->
+<div id="ch7" class="chapter-panel">
+  <div class="tab-content active" id="ch7-cours">
+    <div class="intro-banner">
+      <h2>Chapter 7 – Random Continuous Random Variables</h2>
+      <p>Your new product delivery will arrive between 1 PM and 2 PM. À quel moment exact peux-tu t'attendre à la recevoir ? Et quelle est la probability qu'elle arrive avant 13h30 ?</p>
+    </div>
+
+    <div class="section-title">7.1 Why is P(X = x) = 0?</div>
+    <div class="notice-box"><div class="box-title">💡 Core Intuition</div>
+    <p>For a continuous R.V., the probability of taking <strong>exactly</strong> one value is zero. Il y a une infinity de valeurs possibles entre 13h00 et 14h00, donc la probability de chaque valeur precise tend vers 0.</p>
+    <p>→ On calcule des probabilitys sur des <strong>intervalles</strong>, pas sur des points.</p></div>
+
+    <div class="section-title">7.2 Probability Density Function (pdf)</div>
+    <div class="formula-box"><div class="box-title">📐 Properties of the pdf</div>
+    <p>• \(f(x) \geq 0\) pour tout x (la densité est positive)</p>
+    <p>• \(\int_{-\infty}^{+\infty} f(x)\,dx = 1\) (l'aire totale = 1)</p>
+    <p>• \(P(a < X \leq b) = \int_a^b f(x)\,dx\)</p>
+    <p>• \(f(x)\) peut be > 1 ! C'est une densité, pas une probability.</p></div>
+
+    <div class="section-title">7.3 Continuous Uniform Distribution</div>
+    <div class="formula-box"><div class="box-title">📐 X ∼ U(a, b)</div>
+    <p>\[f(x) = \begin{cases} \frac{1}{b-a} & \text{si } x \in [a,b] \\ 0 & \text{sinon} \end{cases}\]</p>
+    <p>\[E(X) = \frac{a+b}{2} \qquad \text{Var}(X) = \frac{(b-a)^2}{12} \qquad \sigma = \frac{b-a}{2\sqrt{3}}\]</p>
+    <p>\[F(x) = \frac{x-a}{b-a} \text{ pour } x \in [a,b]\]</p></div>
+
+    <div class="section-title">7.4 Normal Distribution</div>
+    <div class="formula-box"><div class="box-title">📐 X ∼ N(μ, σ²)</div>
+    <p>\[f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\left(-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2\right)\]</p>
+    <p>• E(X) = μ, Var(X) = σ²</p>
+    <p>• Symmetric, en forme de cloche</p>
+    <p>• La CDF ne s'writes pas en forme closed → on uses des tables ou des logiciels</p></div>
+
+    <div class="section-title">7.5 Moments of a R.V.</div>
+    <div class="definition-box"><div class="box-title">📌 The First 4 Moments</div>
+    <p><strong>Ordre 1 :</strong> \(E(X)\) = localisation (moyenne)</p>
+    <p><strong>Ordre 2 :</strong> \(E[(X-\mu)^2] = \text{Var}(X)\) = dispersion (largeur)</p>
+    <p><strong>Ordre 3 :</strong> \(\frac{E[(X-\mu)^3]}{\sigma^3}\) = asymétrie (skewness)</p>
+    <p><strong>Ordre 4 :</strong> \(\frac{E[(X-\mu)^4]}{\sigma^4}\) = kurtosis (queues)</p></div>
+
+    <div class="key-box"><div class="box-title">⚡ Moments of the Normal N(μ, σ²)</div>
+    <p>• Moment d'ordre 1 : μ (le parameter)<br>• Moment d'ordre 2 : σ² (le parameter)<br>• Skewness = 0 (parfaitement symmetric)<br>• Kurtosis = 3 (reference)</p></div>
+
+    <div class="definition-box"><div class="box-title">📌 Related Distributions</div>
+    <p><strong>Student's t-distribution (ν):</strong> Skewness = 0, Kurtosis > 3 (queues plus thicks que la normale). Utile en statistique inferential.</p>
+    <p><strong>Chi² (ν):</strong> Asymmetric à droite (skewness > 0). Somme de squares de normales standards.</p>
+    <p><strong>F-distribution (ν₁, ν₂):</strong> Asymmetric à droite. Ratio de deux chi².</p></div>
+  </div>
+
+  <div class="tab-content" id="ch7-exos">
+    <div class="section-title">Exercices – Chapter 7</div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-easy">Easy</span>
+        <span class="exercise-title">Ex 1 – Tram Waiting Time (Uniform)</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Le tram passe toutes les 10 minutes. Ton temps d'attente T suit U(0, 10).</p>
+        <p>a) Write la pdf. b) Calcule E(T) et σ(T). c) Calcule P(T ≤ 7). d) Write la CDF.</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p><strong>a)</strong> \(f(t) = \frac{1}{10}\) pour \(t \in [0, 10]\), 0 sinon.</p>
+          <p><strong>b)</strong> \(E(T) = \frac{0+10}{2} = 5\) minutes ; \(\sigma(T) = \frac{10-0}{2\sqrt{3}} = \frac{10}{2\times 1{,}732} \approx 2{,}89\) minutes</p>
+          <p><strong>c)</strong> \(P(T \leq 7) = \int_0^7 \frac{1}{10}\,dt = \frac{7}{10} = \mathbf{0{,}7}\)</p>
+          <p><strong>d)</strong> \(F(t) = \frac{t}{10}\) pour \(t \in [0,10]\)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-medium">Medium</span>
+        <span class="exercise-title">Ex 2 – Annual Sales: Non-Uniform PDF</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Les sales annualles X (en thousand €) d'une startup ont la pdf : \(f(x) = \frac{1}{3} - \frac{x}{18}\) pour \(x \in [0, 6]\).</p>
+        <p>a) Verify que c'est une pdf valide. b) Calcule E(X). c) Calcule σ(X). d) Obtiens F(x). e) Calcule P(X ≤ 3) et P(X > 3).</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p><strong>a)</strong> f(x) ≥ 0 sur [0,6] (f(0) = 1/3 > 0, f(6) = 0). \(\int_0^6 f(x)\,dx = \left[\frac{x}{3} - \frac{x^2}{36}\right]_0^6 = 2 - 1 = 1\) ✓</p>
+          <p><strong>b)</strong> \(E(X) = \int_0^6 x\left(\frac{1}{3}-\frac{x}{18}\right)dx = \left[\frac{x^2}{6} - \frac{x^3}{54}\right]_0^6 = 6 - 4 = \mathbf{2}\) milliers d'€</p>
+          <p><strong>c)</strong> \(E(X^2) = \int_0^6 x^2 f(x)\,dx = \left[\frac{x^3}{9} - \frac{x^4}{72}\right]_0^6 = 24 - 18 = 6\). Var(X) = 6 - 4 = 2. σ = √2 ≈ <strong>1,414 thousand €</strong></p>
+          <p><strong>d)</strong> \(F(x) = \frac{x}{3} - \frac{x^2}{36}\)</p>
+          <p><strong>e)</strong> F(3) = 1 - 9/36 = 1 - 0,25 = <strong>0,75</strong> ; P(X > 3) = 1 - 0,75 = <strong>0,25</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-medium">Medium</span>
+        <span class="exercise-title">Ex 3 – Moments of X ~ U(-1, 1)</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Soit X ~ U(-1, 1). Calcule les 4 firsts moments.</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p><strong>Ordre 1 :</strong> E(X) = (−1+1)/2 = <strong>0</strong></p>
+          <p><strong>Ordre 2 :</strong> Var(X) = (1−(−1))²/12 = 4/12 = <strong>1/3</strong></p>
+          <p><strong>Ordre 3 (skewness) :</strong> La distribution uniforme est symmetric autour de 0 → skewness = <strong>0</strong></p>
+          <p><strong>Ordre 4 (kurtosis) :</strong> \(\frac{E(X^4)}{\sigma^4}\). E(X⁴) = ∫x⁴·(1/2)dx de -1 à 1 = [x⁵/10]₋₁¹ = 1/5. Kurtosis = (1/5)/(1/9) = 9/5 = <strong>1,8</strong> (moins que la normale qui a kurtosis = 3)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-hard">Hard</span>
+        <span class="exercise-title">Ex 4 – Time to First Customer Feedback</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Le temps T avant le first feedback customer suit la pdf : \(f(t) = t/50\) pour \(t \in [0, 10]\).</p>
+        <p>a) Calcule E(T). b) Calcule σ(T). c) Obtiens F(t) et calcule P(T < 5).</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p><strong>a)</strong> \(E(T) = \int_0^{10} t \cdot \frac{t}{50}\,dt = \int_0^{10}\frac{t^2}{50}\,dt = \left[\frac{t^3}{150}\right]_0^{10} = \frac{1000}{150} = \mathbf{6{,}67}\) days</p>
+          <p><strong>b)</strong> \(E(T^2) = \int_0^{10}\frac{t^3}{50}\,dt = \left[\frac{t^4}{200}\right]_0^{10} = 50\). Var = 50 - (20/3)² = 50 - 44,44 = 5,56. σ = √5,56 ≈ <strong>2,36 days</strong></p>
+          <p><strong>c)</strong> \(F(t) = \int_0^t \frac{s}{50}\,ds = \frac{t^2}{100}\). F(5) = 25/100 = <strong>0,25</strong> (25% de chance d'avoir un feedback avant 5 days)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-hard">Hard</span>
+        <span class="exercise-title">Ex 5 – Risk Analysis via Moments</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Trois entreprises ont des distributions de profit identiques en termes de E(X) et Var(X), mais differentes en skewness et kurtosis :</p>
+        <ul><li>Entreprise A : skewness = 0, kurtosis = 3</li><li>Entreprise B : skewness = 1,5 (positive)</li><li>Entreprise C : skewness = -1,2 (negative)</li></ul>
+        <p>a) Quelle entreprise offre la possibility de profits very highs ? b) Quelle entreprise a le risque de pertes very importantes ? c) Quelle distribution prefers-tu si tu veux limiter les pertes ?</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p><strong>a)</strong> Entreprise B (skewness positive) : la queue droite est plus longue → des profits extreme highs sont possibles.</p>
+          <p><strong>b)</strong> Entreprise C (skewness negative) : la queue gauche est plus longue → des pertes extreme importantes sont possibles.</p>
+          <p><strong>c)</strong> To limit losses, one would prefer Company A (symmetric distribution) or Company B (qui a des risques de perte moindres car la queue gauche est courte). Generally, investors prefer positive skewness.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHAPTER 8 ===== -->
+<div id="ch8" class="chapter-panel">
+  <div class="tab-content active" id="ch8-cours">
+    <div class="intro-banner">
+      <h2>Chapter 8 – Time Value of Money</h2>
+      <p>You win $1,000 in a lottery. Would you prefer to receive it now or in 1 year? L'argent aujourd'hui vaut plus que l'argent futur. Pourquoi et comment quantify cette difference ?</p>
+    </div>
+
+    <div class="section-title">8.1 Core Principle</div>
+    <div class="definition-box"><div class="box-title">📌 Time Value of Money</div>
+    <p>L'argent disponible aujourd'hui vaut plus que la same sum dans le futur, same sans inflation. Pourquoi ? Parce qu'on peut l'investir et gagner des interest.</p>
+    <p>Le <strong>rate d'discounting (r)</strong> mesure cette difference de valeur dans le temps.</p></div>
+
+    <div class="section-title">8.2 Future Value (FV) and Compounding</div>
+    <div class="formula-box"><div class="box-title">📐 Formulas FV</div>
+    <p><strong>Capitalisation annualle :</strong> \(FV = PV(1+r)^N\)</p>
+    <p><strong>m periods par an :</strong> \(FV = PV\left(1+\frac{r}{m}\right)^{mT}\)</p>
+    <p><strong>Capitalisation continue :</strong> \(FV = PV \cdot e^{rT}\)</p>
+    <p>où r = rate nominal, m = nb periods/an, T = nb d'years, N = mT = total periods.</p></div>
+
+    <div class="section-title">8.3 Present Value (PV) and Discounting</div>
+    <div class="formula-box"><div class="box-title">📐 Formulas PV</div>
+    <p>\[PV = FV\left(1+\frac{r}{m}\right)^{-mT} = \frac{FV}{\left(1+\frac{r}{m}\right)^{mT}}\]</p>
+    <p><strong>Actualisation continue :</strong> \(PV = FV \cdot e^{-rT}\)</p></div>
+
+    <div class="notice-box"><div class="box-title">💡 Intuition</div>
+    <p><strong>Compounding</strong> = projecting into the future (PV → FV). How much will I have by investing X€ today?</p>
+    <p><strong>Discounting</strong> = bringing back to today (FV → PV). What is a future amount worth today?</p></div>
+
+    <div class="section-title">8.4 Compounding Frequency</div>
+    <div class="notice-box"><div class="box-title">💡 More Periods = More Value</div>
+    <p><strong>For savings :</strong> plus la principalisation est frequent, plus la valeur future est grande. Prefer monthly over annual.</p>
+    <p><strong>For loans :</strong> plus la principalisation est frequent, plus le cost est high. Prefer annual over monthly.</p></div>
+
+    <div class="key-box"><div class="box-title">⚡ Key Formula Summary</div>
+    <p>\(r_p = r/m\) : rate par period | \(N = mT\) : nombre total de periods</p>
+    <p>\(FV = PV(1+r_p)^N\) | \(PV = FV(1+r_p)^{-N}\)</p>
+    <p>Continu : \(FV = PVe^{rT}\) | \(PV = FVe^{-rT}\)</p></div>
+  </div>
+
+  <div class="tab-content" id="ch8-exos">
+    <div class="section-title">Exercices – Chapter 8</div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-easy">Easy</span>
+        <span class="exercise-title">Ex 1 – Simple Interest</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>a) You loanes 250€ à un rate de 4,5%/an. Combien d'interest paies-tu after 1 an ?<br>
+        b) You deposit 400€ avec un rate de 2%/an. Combien d'interest gagnes-tu after 1 an ?<br>
+        c) You investis 1 200€ avec un rate quarterly de 1,5%. Combien d'interest gagnes-tu after 1 trimestre ?</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>Formule : Interests = CF × r_p</p>
+          <p>a) 250 × 0,045 = <strong>11,25€</strong></p>
+          <p>b) 400 × 0,02 = <strong>8€</strong></p>
+          <p>c) 1200 × 0,015 = <strong>18€</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-easy">Easy</span>
+        <span class="exercise-title">Ex 2 – FV of a Savings Deposit</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>You deposit 2 000€ dans un compte savings à 4%/an, avec principalisation annualle, pour 3 ans. a) Calcule la valeur future. b) Combien as-tu earned en interest ?</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p><strong>a)</strong> \(FV = 2000 \times (1{,}04)^3 = 2000 \times 1{,}12486 = \mathbf{2\,249{,}73€}\)</p>
+          <p><strong>b)</strong> Interests = 2249,73 - 2000 = <strong>249,73€</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-medium">Medium</span>
+        <span class="exercise-title">Ex 3 – PV: How Much to Deposit Today?</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>You veux avoir 5 000$ dans 4 ans. Le rate d'interest est de 3%/an avec principalisation annualle. Combien dois-tu deposit aujourd'hui ?</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>\(PV = FV(1+r)^{-N} = 5000 \times (1{,}03)^{-4} = 5000 \times 0{,}8885 = \mathbf{4\,442{,}44\$}\)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-medium">Medium</span>
+        <span class="exercise-title">Ex 4 – Continuous Compounding</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>You deposit 500€ avec principalisation continue à 3% sur 8 ans. Combien as-tu after 8 ans ?</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>\(FV = PV \cdot e^{rT} = 500 \times e^{0{,}03 \times 8} = 500 \times e^{0{,}24} = 500 \times 1{,}2712 = \mathbf{635{,}62€}\)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-medium">Medium</span>
+        <span class="exercise-title">Ex 5 – Comparing Two Payment Options</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>On t'offre deux options : A) recevoir 950€ aujourd'hui, ou B) recevoir 1 000€ dans 1 an. Ton rate d'discounting est 4%/an. Quelle option vaut le plus ?</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>PV de l'option B : \(PV = 1000 \times (1{,}04)^{-1} = 1000/1{,}04 \approx 961{,}54€\)</p>
+          <p>Option A = 950€ < Option B = 961,54€ (en valeur actuelle)</p>
+          <p><strong>L'option B est preferable.</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-hard">Hard</span>
+        <span class="exercise-title">Ex 6 – PV of 3 Cash Flows at Different Dates</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>You gagnes un prix qui te verse : 300€ aujourd'hui, 500€ dans 1 an, 800€ dans 2 ans. Le rate d'discounting est 5%/an. Quelle est la valeur actuelle totale du prix ?</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>We discount each cash flow separately, then add them up:</p>
+          <p>\(PV = 300 + \frac{500}{1{,}05} + \frac{800}{1{,}05^2}\)</p>
+          <p>\(= 300 + 476{,}19 + 725{,}62 = \mathbf{1\,501{,}81€}\)</p>
+          <p>💡 Cash flows can only be added when brought to the <strong>same date</strong>!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-hard">Hard</span>
+        <span class="exercise-title">Ex 7 – Unknown Interest Rate</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>You deposit 900€. After 1 an, tu as 945€. Quel est le rate d'interest annual ?</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>\(FV = PV(1+r) \Rightarrow 1+r = \frac{FV}{PV} = \frac{945}{900} = 1{,}05 \Rightarrow r = 0{,}05 = \mathbf{5\%}\)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHAPTER 9 ===== -->
+<div id="ch9" class="chapter-panel">
+  <div class="tab-content active" id="ch9-cours">
+    <div class="intro-banner">
+      <h2>Chapter 9 – Annuities, Perpetuities & Flux de Treasury</h2>
+      <p>You win $1,000 in a lottery paid as $100/year for 10 years. Quelle est la valeur de ces payments aujourd'hui ? Sincent savingsr pour acheter une voiture dans 5 ans ?</p>
+    </div>
+
+    <div class="section-title">9.1 Lump Sum</div>
+    <div class="formula-box"><div class="box-title">📐 Recall</div>
+    <p>\(PV = CF(1+r/m)^{-mT}\) — Valeur actuelle d'un flux unique futur.</p>
+    <p>Une <strong>frise chronologique</strong> est indispensable pour bien visualiser quand les flux se produisent !</p></div>
+
+    <div class="section-title">9.2 Irregular Cash Flows</div>
+    <div class="formula-box"><div class="box-title">📐 Sum of PVs</div>
+    <p>\[PV = \sum_{n=1}^N \frac{CF_n}{(1+r_p)^n}\]</p>
+    <p>Each cash flow is discounted individually and then summed.</p></div>
+
+    <div class="section-title">9.3 Annuity</div>
+    <div class="definition-box"><div class="box-title">📌 Annuity</div>
+    <p>Flux regular de same montant, à frequency constante. Les firsts flux sont <strong>à la fin de la period 1</strong>.</p></div>
+    <div class="formula-box"><div class="box-title">📐 PV of an Annuity</div>
+    <p>\[PV = \frac{CF}{r/m}\left[1 - \frac{1}{(1+r/m)^N}\right] \quad \text{avec } N = mT\]</p>
+    <p><strong>FV d'une Annuité :</strong> \[FV = \frac{CF}{r/m}\left[(1+r/m)^N - 1\right]\]</p></div>
+
+    <div class="definition-box"><div class="box-title">📌 Annuity Due</div>
+    <p>Since une annuity, mais le first payment est <strong>aujourd'hui</strong> (pas dans 1 period).</p>
+    <p>\(PV = CF + \frac{CF}{r/m}\left[1 - \frac{1}{(1+r/m)^{N-1}}\right]\)</p></div>
+
+    <div class="section-title">9.4 Perpetuity</div>
+    <div class="formula-box"><div class="box-title">📐 PV of a Perpetuity</div>
+    <p>\[PV = \frac{CF}{r/m}\]</p>
+    <p>Infinite regular cash flows. Simple but powerful! A growing perpetuity with growth rate g: \(PV = \frac{CF}{r-g}\)</p></div>
+  </div>
+
+  <div class="tab-content" id="ch9-exos">
+    <div class="section-title">Exercices – Chapter 9</div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-easy">Easy</span>
+        <span class="exercise-title">Ex 1 – PV of Future Cash Flows</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>a) You recevras 5 000€ dans 3 ans. Taux 4%/an. Calcule la PV.<br>
+        b) On te promet 2 000€ dans 5 ans. Taux 6%/an. Calcule la PV.<br>
+        c) Un investisseur recevra 10 000€ dans 10 ans. Taux 3% avec principalisation monthlyle.</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>a) \(PV = 5000(1{,}04)^{-3} = \mathbf{4\,444{,}98€}\)</p>
+          <p>b) \(PV = 2000(1{,}06)^{-5} = \mathbf{1\,494{,}52€}\)</p>
+          <p>c) \(PV = 10000(1+0{,}03/12)^{-120} = \mathbf{7\,410{,}96€}\)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-easy">Easy</span>
+        <span class="exercise-title">Ex 2 – PV of an Annuity: Youition Fees</span>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Ta famille paie 20 000€/an pour 5 ans d'studys. Taux 3%/an. Les frais commencent dans 1 an. Quelle est la PV de ces expenses ?</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>\(PV = \frac{-20000}{0{,}03}\left[1 - \frac{1}{1{,}03^5}\right] = -\frac{20000}{0{,}03} \times 0{,}1374 = \mathbf{-91\,594{,}14€}\)</p>
+          <p>Negative because it is an outflow (outgoing cash flow).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-medium">Medium</span>
+        <span class="exercise-title">Ex 3 – FV of an Annuity: Monthly Savings</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>You savingss 100€/months pendant 5 ans. Ton compte savings a un rate de 3%/an avec principalisation monthlyle. Combien auras-tu dans 5 ans ?</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>\(FV = \frac{100}{0{,}03/12}\left[(1+0{,}03/12)^{60}-1\right] = \frac{100}{0{,}0025}(1{,}0025^{60}-1)\)</p>
+          <p>\(= 40000 \times (1{,}1616 - 1) = 40000 \times 0{,}1616 = \mathbf{6\,467{,}67€}\)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-medium">Medium</span>
+        <span class="exercise-title">Ex 4 – Perpetuity: Quarterly Dividend</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Une entreprise verse un dividend quarterly de 1,20$ pour toudays. Le rate d'discounting est 13%/an. Quelle est la PV de ces dividends ?</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>\(PV = \frac{CF}{r/m} = \frac{1{,}20}{0{,}13/4} = \frac{1{,}20}{0{,}0325} = \mathbf{36{,}92\$}\)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-hard">Hard</span>
+        <span class="exercise-title">Ex 5 – Growing Perpetuity (Gordon Model)</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Une action vaut 50€. Le dividend de l'year prochaine est 3€. Le dividend grows à 2%/an. Quel rate d'discounting est implicitement used ?</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>Gordon Growth Model: \(PV = \frac{CF}{r-g} \Rightarrow r = \frac{CF}{PV} + g = \frac{3}{50} + 0{,}02 = 0{,}06 + 0{,}02 = \mathbf{8\%}\)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-hard">Hard</span>
+        <span class="exercise-title">Ex 6 – Startup Investment (Deferred Perpetuity)</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Your friend te demande 5 000$. À partir de l'an 5, il te versera 2 000$/an à perpetuity. Le rate est 15%. Dois-tu investir ?</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>The perpetuity starts at year 5 → its value at year 4 is \(\frac{2000}{0{,}15} = 13\,333{,}33\$\)</p>
+          <p>The PV today (year 0) of this amount at year 4: \(PV = \frac{13333{,}33}{(1{,}15)^4} = \frac{13333{,}33}{1{,}749} = \mathbf{7\,623{,}38\$}\)</p>
+          <p>Since PV ($7,623) > investment ($5,000), you should invest ✓</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHAPTER 10 ===== -->
+<div id="ch10" class="chapter-panel">
+  <div class="tab-content active" id="ch10-cours">
+    <div class="intro-banner">
+      <h2>Chapter 10 – Loans & Tableau d'Amortization</h2>
+      <p>The small business wants to buy new machinery for $10,000. Elle receives deux offres de loan. Sincent comparer des loans avec des frequencys de principalisation differentes ? Sincent construire un tableau d'amortissement ?</p>
+    </div>
+
+    <div class="section-title">10.1 Effective Annual Rate (EAR)</div>
+    <div class="formula-box"><div class="box-title">📐 EAR Formula</div>
+    <p>\[EAR = \left(1 + \frac{r}{m}\right)^m - 1\]</p>
+    <p>Permet de comparer des loans ou des placements avec des frequencys de principalisation differentes.</p>
+    <p>• Pour les loans : plus l'EAR est bas, mieux c'est.<br>• For savings : plus l'EAR est haut, mieux c'est.</p>
+    <p><strong>Note :</strong> L'EAR augmente avec le nombre de periods de principalisation.</p></div>
+
+    <div class="definition-box"><div class="box-title">📌 Converting EAR → Nominal Rate</div>
+    <p>\[r = m\left[(1+EAR)^{1/m} - 1\right]\]</p></div>
+
+    <div class="section-title">10.2 Loan Amortization</div>
+    <div class="definition-box"><div class="box-title">📌 Amortization Schedule</div>
+    <p>Chaque payment periodic = partie interest + partie principal (principal).</p>
+    <p>Au fil du temps : la partie interest diminue (car le balance diminue) et la partie principal augmente.</p></div>
+
+    <div class="formula-box"><div class="box-title">📐 Step-by-Step Construction</div>
+    <div class="step"><div class="step-num">1</div><div class="step-content">Interest period n : \(I_n = B_{n-1} \times \frac{r}{m}\)</div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content">Remboursement principal : \(\text{Principal}_n = CF - I_n\)</div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content">Nouveau balance : \(B_n = B_{n-1} - (CF - I_n)\)</div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content">Repeat jusqu'à B = 0</div></div></div>
+
+    <div class="section-title">10.3 Solving the 4 Loan Unknowns</div>
+    <div class="formula-box"><div class="box-title">📐 Finding the Payment CF</div>
+    <p>\[CF = PV \cdot \frac{r/m}{1-(1+r/m)^{-N}}\]</p></div>
+
+    <div class="formula-box"><div class="box-title">📐 Finding the Number of Periods N</div>
+    <p>\[N = -\frac{\log\left(1-\frac{PV \cdot r/m}{CF}\right)}{\log(1+r/m)}\]</p>
+    <p>Arrondir <strong>toudays vers le haut</strong> pour que le loan soit entirely repaid.</p></div>
+  </div>
+
+  <div class="tab-content" id="ch10-exos">
+    <div class="section-title">Exercices – Chapter 10</div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-easy">Easy</span>
+        <span class="exercise-title">Ex 1 – Computing the EAR</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Deux banques offrent 4% de rate nominal. Banque A : principalisation annualle. Banque B : principalisation monthlyle. Calcule l'EAR de chacune. Quelle est la meilleure pour l'savings ? Pour un loan ?</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>Banque A (m=1) : EAR = (1+0,04/1)¹ - 1 = <strong>4,00%</strong></p>
+          <p>Banque B (m=12) : EAR = (1+0,04/12)¹² - 1 ≈ <strong>4,074%</strong></p>
+          <p>Pour l'<strong>savings</strong> : Banque B est meilleure (EAR plus high = plus de rendement).<br>
+          Pour un <strong>loan</strong> : Banque A est meilleure (EAR plus bas = moins costeux).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-medium">Medium</span>
+        <span class="exercise-title">Ex 2 – Amortization Schedule</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Loan de 100$ à 7%/an nominal, repaid en 3 installments de 33,72$. Construis le tableau d'amortissement complete.</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>Taux monthly = 7%/12 = 0,5833%</p>
+          <table class="amort-table"><tr><th>Mois</th><th>Paiement</th><th>Interest (B×r/m)</th><th>Principal (CF-I)</th><th>Solde</th></tr>
+          <tr><td>0</td><td>—</td><td>—</td><td>—</td><td>100,00$</td></tr>
+          <tr><td>1</td><td>33,72$</td><td>100×0,005833 = 0,58$</td><td>33,14$</td><td>66,86$</td></tr>
+          <tr><td>2</td><td>33,72$</td><td>66,86×0,005833 = 0,39$</td><td>33,33$</td><td>33,53$</td></tr>
+          <tr><td>3</td><td>33,72$</td><td>33,53×0,005833 = 0,20$</td><td>33,52$</td><td>≈0,00$</td></tr></table>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-medium">Medium</span>
+        <span class="exercise-title">Ex 3 – Computing the Loan Payment</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Loan de 10 000$ sur 4 ans à 4,5%/an. Paiements quarterlys. Calcule le payment quarterly CF.</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>r = 4,5%, m = 4, T = 4, N = 16, r/m = 0,045/4 = 0,01125</p>
+          <p>\(CF = 10000 \times \frac{0{,}01125}{1-(1+0{,}01125)^{-16}} = \frac{112{,}5}{1-0{,}835} = \frac{112{,}5}{0{,}165} \approx \mathbf{646{,}44\$}\)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-medium">Medium</span>
+        <span class="exercise-title">Ex 4 – Number of Installments</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>La PME peut se permettre un payment quarterly de max 650$. Loan de 10 000$ à 5%/an (quarterly). Combien de payments faudra-t-il ?</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p>r/m = 5%/4 = 1,25%. CF = 650$. PV = 10 000$.</p>
+          <p>\(N = -\frac{\log\left(1 - \frac{10000 \times 0{,}0125}{650}\right)}{\log(1{,}0125)} = -\frac{\log(1 - 0{,}1923)}{\log(1{,}0125)} = -\frac{\log(0{,}8077)}{0{,}005395}\)</p>
+          <p>\(= -\frac{-0{,}0929}{0{,}005395} \approx 17{,}2\)</p>
+          <p>Round up : <strong>18 quarters</strong> (soit 4 ans et demi).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-hard">Hard</span>
+        <span class="exercise-title">Ex 5 – Comparing Two Loan Offers (EAR Logic)</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>Your friend veut acheter un laptop 1 500€. Il a deux offres, toutes deux à 6% nominal sur 1,5 ans :<br>
+        Offre 1 : 18 installments de 87,35€ (m=12)<br>
+        Offre 2 : 6 payments quarterlys de 263,29€ (m=4)<br>
+        Your friend dit : "L'Offre 1 coste moins en interest torate (72,30€ vs 79,74€)". A-t-il raison ? Quelle est la bonne method de comparaison ?</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p><strong>Your friend a tort.</strong> On ne peut pas simplement additionner des payments à differentes dates. L'argent n'a pas la same valeur dans le temps.</p>
+          <p><strong>Bonne method :</strong> Comparer l'EAR des deux offres.</p>
+          <p>Offre 1 (m=12) : EAR = (1+0,06/12)¹² - 1 ≈ <strong>6,17%</strong></p>
+          <p>Offre 2 (m=4) : EAR = (1+0,06/4)⁴ - 1 ≈ <strong>6,14%</strong></p>
+          <p><strong>L'Offre 2 est slightly meilleure</strong> car son EAR est plus bas. La frequency quarterlyle principalise moins que la frequency monthlyle, donc l'loan est moins costeux en termes reals.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span class="ex-badge badge-hard">Hard</span>
+        <span class="exercise-title">Ex 6 – EAR and Savings (Proof)</span>
+        <butyour class="toggle-btn">▼</butyour>
+      </div>
+      <div class="exercise-body" style="display:none">
+        <p>You deposit 1$ pendant 1 an à 5% nominal avec principalisation monthlyle. a) Calcule la valeur future. b) Calcule l'EAR. c) Montre que la FV est la same si tu usess l'EAR avec principalisation annualle.</p>
+        <butyour class="solution-btn" onclick="toggleSol(this)">Show Solution ▼</butyour>
+        <div class="solution-panel">
+          <div class="sol-title">✅ Solution</div>
+          <p><strong>a)</strong> \(FV = 1 \times (1+0{,}05/12)^{12} = (1{,}0041\overline{6})^{12} \approx \mathbf{1{,}0512\$}\)</p>
+          <p><strong>b)</strong> \(EAR = (1+0{,}05/12)^{12} - 1 \approx 5{,}116\%\)</p>
+          <p><strong>c)</strong> \(FV = 1 \times (1+EAR)^1 = 1 \times 1{,}05116 \approx \mathbf{1{,}0512\$}\) ✓ Same outcome !</p>
+          <p>L'EAR est par definedtion le rate annual qui, avec principalisation annualle, donne le same outcome.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </div>
+</div>
+
+<script>
+let currentChapter = 0;
+let currentTab = 'cours';
+
+function showChapter(n) {
+  document.querySelectorAll('.chapter-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-chapter').forEach(a => a.classList.remove('active'));
+  document.getElementById('ch'+n).classList.add('active');
+  document.querySelectorAll('[data-ch="'+n+'"]').forEach(a => a.classList.add('active'));
+  currentChapter = n;
+  const titles = ['🏠 Home – QMEF','Ch.1 – Probability & Random Variables','Ch.2 – Discrete Distributions','Ch.3 – Conditional Probability & Bayes','Ch.4 – Binomial Distribution','Ch.5 – Bivariate Distributions','Ch.6 – Integrals','Ch.7 – Continuous Random Variables','Ch.8 – Time Value of Money','Ch.9 – Annuities & Perpetuities','Ch.10 – Loans & Amortization'];
+  document.getElementById('current-title').textContent = titles[n] || '';
+  // Show correct tab
+  showTab(currentTab);
+  window.scrollTo(0,0);
+}
+
+function showTab(tab) {
+  currentTab = tab;
+  const panel = document.getElementById('ch'+currentChapter);
+  panel.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  const el = document.getElementById('ch'+currentChapter+'-'+tab);
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-'+tab)?.classList.add('active');
+}
+
+function toggleEx(header) {
+  const body = header.nextElementSibling;
+  const btn = header.querySelector('.toggle-btn');
+  if(body.style.display === 'none' || body.style.display === '') {
+    body.style.display = 'block';
+    btn.style.transform = 'rotate(180deg)';
+  } else {
+    body.style.display = 'none';
+    btn.style.transform = '';
+  }
+}
+
+function toggleSol(btn) {
+  const panel = btn.nextElementSibling;
+  if(panel.style.display === 'none' || panel.style.display === '') {
+    panel.style.display = 'block';
+    btn.textContent = 'Hide Solution ▲';
+  } else {
+    panel.style.display = 'none';
+    btn.textContent = 'Show Solution ▼';
+  }
+}
+
+// Initialize
+showChapter(0);
+MathJax.startup && MathJax.startup.defaultReady();
+</script>
+</body>
+</html>
